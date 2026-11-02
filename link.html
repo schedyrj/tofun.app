@@ -316,11 +316,11 @@
 
 <script>
   (function () {
-    // Tətbiqlər mağazada çıxanda linkləri bura yazın — düymələr özü görünəcək.
-    var STORE = {
-      ios: '',      // məs. https://apps.apple.com/app/id0000000000
-      android: ''   // məs. https://play.google.com/store/apps/details?id=app.tofun.client
-    };
+    // MAĞAZA LİNKLƏRİ ADMİN PANELİNDƏDİR ("Store Links"), burada deyil:
+    // müştəri API-si açıq `GET /app-links` ilə verir. Boş link düyməni SAYTA
+    // aparır — tətbiq mağazaya çıxanda saytı yenidən yerləşdirmək lazım deyil.
+    var APP_LINKS = 'https://api.tofun.app/api/v1/app-links';
+    var SITE = 'https://tofun.app/';
     var ANDROID_PACKAGE = 'app.tofun.client';
     var IOS_SCHEME = 'schedy';
 
@@ -426,16 +426,31 @@
         ';S.browser_fallback_url=' + encodeURIComponent(back) + ';end');
     }
 
-    if (STORE.ios && !isAndroid) show('appstore', t.appstore, STORE.ios);
-    if (STORE.android && !isIOS) show('play', t.play, STORE.android);
+    // Mağaza düymələri: telefonda HƏMİŞƏ (link boşdursa sayta aparır),
+    // kompüterdə yalnız əsl mağaza linki varsa. Qeyd cavab gələnə qədər
+    // gizlidir — "tezliklə" yazıb bir an sonra silmək olmasın.
+    $('note').hidden = true;
 
-    if (!isIOS && !isAndroid) {
-      $('note').textContent = t.desktop;
-    } else if (!STORE.ios && !STORE.android) {
-      $('note').textContent = t.soon;
-    } else {
-      $('note').hidden = true;
+    function stores(links) {
+      var mine = (links && links.client) || {};
+      var ios = typeof mine.app_store === 'string' ? mine.app_store : '';
+      var android = typeof mine.google_play === 'string' ? mine.google_play : '';
+      var desktop = !isIOS && !isAndroid;
+
+      if (isIOS || (desktop && ios)) show('appstore', t.appstore, ios || SITE);
+      if (isAndroid || (desktop && android)) show('play', t.play, android || SITE);
+
+      if (desktop) {
+        show('note', t.desktop);
+      } else if (isIOS ? !ios : !android) {
+        show('note', t.soon);
+      }
     }
+
+    fetch(APP_LINKS, { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (json) { stores(json && json.success ? json.data : null); })
+      .catch(function () { stores(null); });
 
     function noApp() { show('missing-app', t.noApp); }
 

@@ -12,7 +12,9 @@
 #   3. `nginx -t` keçməsə faylı olduğu kimi geri qaytarır; keçərsə nginx-i reload edir;
 #   4. linkləri sunucunun özündən yoxlayır (Cloudflare-dən keçmədən).
 #
-# Təkrar işə salmaq zərərsizdir: sətir artıq varsa yenidən yazılmır.
+# Təkrar işə salmaq zərərsizdir: sətir artıq varsa yenidən yazılmır, amma
+# nginx yoxlanılıb yenidən yüklənir — `git pull` locations faylını
+# dəyişəndə (məs. yeni link) eyni əmr kifayətdir.
 # Köhnə fayllar /root/tofun-nginx-backup/ altına saxlanılır — sites-enabled-ə
 # yox, çünki nginx oradakı HƏR faylı oxuyur.
 set -euo pipefail
@@ -142,6 +144,20 @@ if plans:
     print(f'✔ nginx yeniden yüklendi (eski dosyalar: {backup})')
     # Reload anidir deyil: köhnə işçilər bir an da cavab verir.
     time.sleep(2)
+else:
+    # Sətir artıq var — amma `git pull` locations faylını dəyişmiş ola bilər.
+    # Yoxlanılmamış fayl yüklənmir: `nginx -t` keçməsə köhnə ayar işləməyə
+    # davam edir.
+    test = subprocess.run(['nginx', '-t'], capture_output=True, text=True)
+    if test.returncode != 0:
+        print('✘ nginx -t hata verdi, nginx yeniden yüklenmedi (eski ayar çalışıyor):')
+        print(test.stderr.strip())
+        sys.exit(1)
+    reload = subprocess.run(['systemctl', 'reload', 'nginx'], capture_output=True, text=True)
+    if reload.returncode != 0:
+        subprocess.run(['nginx', '-s', 'reload'], check=True)
+    print('✔ nginx yeniden yüklendi')
+    time.sleep(2)
 
 
 def probe(path):
@@ -158,7 +174,8 @@ def probe(path):
 
 
 print('\nSunucunun kendisinden kontrol (Cloudflare olmadan):')
-for path, want in (('/s/1', '200'), ('/.well-known/apple-app-site-association', '200 application/json'),
+for path, want in (('/s/1', '200'), ('/c/TEST', '200'), ('/b/TEST', '200'),
+                   ('/.well-known/apple-app-site-association', '200 application/json'),
                    ('/.well-known/assetlinks.json', '200 application/json')):
     print(f'  {path:44} {probe(path)}   (beklenen: {want})')
 print('\nTelefonda hâlâ eski sayfa / 404 görünüyorsa: Cloudflare → Caching → Purge Everything.')

@@ -9,7 +9,8 @@
         "components": [
           { "/": "/v/*", "comment": "Venue — https://tofun.app/v/12" },
           { "/": "/s/*", "comment": "Staff — https://tofun.app/s/42" },
-          { "/": "/x/*", "comment": "Service — https://tofun.app/x/7" }
+          { "/": "/x/*", "comment": "Service — https://tofun.app/x/7" },
+          { "/": "/c/*", "comment": "Invite — https://tofun.app/c/LUMIEREB" }
         ]
       }
     ]
