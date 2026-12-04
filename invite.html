@@ -533,9 +533,12 @@
     if (isIOS) {
       show('open', p.open, program === 'b' ? 'tofunbusiness://b/' + code : 'schedy://c/' + code);
     } else if (isAndroid) {
+      // Paket adları GOOGLE PLAY-DƏKİDİR, iOS bundle id-ləri deyil: müştəri
+      // `com.tofun.tofun`, biznes `com.tofun.tofun_business`. Yanlış paketdə
+      // Chrome tətbiqi tapmır və səhifəni `?app=0` ilə yenidən açır.
       show('open', p.open, program === 'b'
         ? 'intent://b/' + code + '#Intent;scheme=tofunbusiness;package=com.tofun.tofun_business' + fallback
-        : 'intent://tofun.app/c/' + code + '#Intent;scheme=https;package=app.tofun.client' + fallback);
+        : 'intent://tofun.app/c/' + code + '#Intent;scheme=https;package=com.tofun.tofun' + fallback);
     }
 
     // Play Store `referrer`-i tətbiqə ötürür (gələcək üçün: Install Referrer).

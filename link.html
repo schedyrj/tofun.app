@@ -321,7 +321,11 @@
     // aparır — tətbiq mağazaya çıxanda saytı yenidən yerləşdirmək lazım deyil.
     var APP_LINKS = 'https://api.tofun.app/api/v1/app-links';
     var SITE = 'https://tofun.app/';
-    var ANDROID_PACKAGE = 'app.tofun.client';
+    // GOOGLE PLAY-DƏKİ PAKET ADI — `com.tofun.tofun` (schedy/android/app/
+    // build.gradle → applicationId). iOS bundle id isə `app.tofun.client`-dir;
+    // ikisini qarışdırmaq Android-də "Tətbiqdə aç"-ı sındırır: Chrome belə
+    // paket tapmır və səhifəni `?app=0` ilə yenidən açır.
+    var ANDROID_PACKAGE = 'com.tofun.tofun';
     var IOS_SCHEME = 'schedy';
 
     var T = {

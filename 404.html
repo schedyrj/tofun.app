@@ -319,9 +319,13 @@
     // Tətbiqlər mağazada çıxanda linkləri bura yazın — düymələr özü görünəcək.
     var STORE = {
       ios: '',      // məs. https://apps.apple.com/app/id0000000000
-      android: ''   // məs. https://play.google.com/store/apps/details?id=app.tofun.client
+      android: ''   // məs. https://play.google.com/store/apps/details?id=com.tofun.tofun
     };
-    var ANDROID_PACKAGE = 'app.tofun.client';
+    // GOOGLE PLAY-DƏKİ PAKET ADI — `com.tofun.tofun` (schedy/android/app/
+    // build.gradle → applicationId). iOS bundle id isə `app.tofun.client`-dir;
+    // ikisini qarışdırmaq Android-də "Tətbiqdə aç"-ı sındırır: Chrome belə
+    // paket tapmır və səhifəni `?app=0` ilə yenidən açır.
+    var ANDROID_PACKAGE = 'com.tofun.tofun';
     var IOS_SCHEME = 'schedy';
 
     var T = {
