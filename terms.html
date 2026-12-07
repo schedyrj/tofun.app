@@ -1,446 +1,327 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
-<title>Terms of Use — Tofun</title>
-<meta name="description" content="Terms of Use for the Tofun mobile application and website.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEUkbf79/f8ocv4WZP9MiP+Rtv/I2v+syP91o/8HWv9ckv9om//X5P/i6/+DrP8lbf690/8AT/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkPYlrAAAAIHRSTlP7//7////////////////d//8AAAAAAAAAAAAAAAAAAAQB8m0AAAEZSURBVHjapZPbsoMgDEVJNpEAYtv//9mTiMd6q30oM45AVu4hPDjcLH7Yd7scurXwAwDcAghF+TOAoCORYA8A3artoomJyhYAuIhEdLmLZwP/ABCT340dEN9PeAPgJ3Wl7G6gRC3mtUi8mDSlHNMgAYVo4ETDCmiXxzyTA7if2+qCq5YZeC7RdWCThXm2xEowdTcSBg84YlsoWBbVTMvLUojijvalxmRCA5LHUdWBfbNQTchLhNUOjQ8Ae5nMd7RNMYD42M1md2Z6NIjlAvAoNXv4Fof/Di7mIBocS3NlE04TNXqBcwiZm1ftBHgHTFE19V6eZ7J3uS/F1dBCW2+SMK6nGlxFpsjAx7HHezB/fzgb4Mvj/fb8/wABewbTQ2CPVgAAAABJRU5ErkJggg==">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İstifadə Şərtləri — Tofun</title>
+<meta name="description" content="Tofun İstifadə Şərtləri — platformadan istifadə, rezervasiya, ödəniş, ləğv və geri ödəmə qaydaları.">
+<meta name="theme-color" content="#256eff">
+<link rel="canonical" href="https://tofun.app/terms.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #ffffff;
-    --surface: #f7f8fa;
-    --line: #e6e9ef;
-    --line-strong: #cfd5df;
-    --ink: #111827;
-    --text: #374151;
-    --muted: #6b7280;
-    --blue: #256eff;
-    --link: #1a5ae0;
-    --blue-soft: #eef3ff;
-    --wa: #15803d;
-    --wa-hover: #116a32;
-    --wa-soft: #ebf7ef;
-    --display: 'Quicksand', 'Plus Jakarta Sans', system-ui, sans-serif;
-    --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color-scheme: light only;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; }
-  [hidden] { display: none !important; }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 88px;
-  }
-
-  body {
-    min-height: 100vh;
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--text);
-    background: var(--bg);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-
-  :focus-visible {
-    outline: 3px solid rgba(37, 110, 255, .45);
-    outline-offset: 2px;
-    border-radius: 8px;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  /* ---------- header ---------- */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    height: 64px;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink);
-    text-decoration: none;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.3rem;
-    letter-spacing: -.01em;
-  }
-
-  .brand img { width: 34px; height: 34px; border-radius: 10px; }
-
-  .header-link {
-    padding: 8px 12px;
-    border-radius: 10px;
-    color: var(--text);
-    font-size: .95rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .header-link:hover { background: var(--surface); color: var(--ink); }
-
-  /* ---------- page heading ---------- */
-  .page-hero { padding: 52px 0 4px; }
-
-  .eyebrow {
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .page-title {
-    margin-top: 8px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2.2rem, 6vw, 3rem);
-    line-height: 1.12;
-    letter-spacing: -.02em;
-    color: var(--ink);
-  }
-
-  .page-lead {
-    max-width: 40em;
-    margin-top: 14px;
-    font-size: 1.1rem;
-    line-height: 1.7;
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
-    padding: 5px 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: .85rem;
-    font-weight: 500;
-  }
-
-  /* ---------- buttons ---------- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 50px;
-    padding: 12px 20px;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    font: inherit;
-    font-size: .98rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color .15s, border-color .15s;
-  }
-
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn-wa { background: var(--wa); color: #fff; }
-  .btn-wa:hover { background: var(--wa-hover); }
-  .btn-outline { background: #fff; color: var(--ink); border-color: var(--line-strong); }
-  .btn-outline:hover { border-color: var(--muted); }
-
-  /* ---------- footer ---------- */
-  .site-footer { margin-top: 80px; border-top: 1px solid var(--line); }
-
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
-    padding-top: 26px;
-    padding-bottom: 34px;
-    font-size: .9rem;
-    color: var(--muted);
-  }
-
-  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-  .footer-links a { color: var(--text); font-weight: 500; text-decoration: none; }
-  .footer-links a:hover { color: var(--ink); text-decoration: underline; }
-  .footer-links a[aria-current="page"] { color: var(--ink); font-weight: 700; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  }
-
-  .page-hero { max-width: 760px; }
-
-  .legal {
-    display: grid;
-    gap: 32px;
-    margin-top: 36px;
-  }
-
-  .toc-side { display: none; }
-
-  .toc-title {
-    margin-bottom: 10px;
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .toc ol {
-    display: grid;
-    gap: 2px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .toc a {
-    display: block;
-    padding: 6px 10px;
-    border-radius: 8px;
-    color: var(--text);
-    font-size: .92rem;
-    line-height: 1.4;
-    text-decoration: none;
-  }
-
-  .toc a:hover { background: var(--surface); color: var(--ink); }
-  .toc a.active { background: var(--blue-soft); color: var(--link); font-weight: 600; }
-
-  .toc-mobile {
-    margin-top: 28px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-  }
-
-  .toc-mobile summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 16px;
-    color: var(--ink);
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .toc-mobile summary::-webkit-details-marker { display: none; }
-
-  .toc-mobile summary::after {
-    content: '';
-    width: 8px;
-    height: 8px;
-    margin: -4px 4px 0 0;
-    border-right: 2px solid var(--muted);
-    border-bottom: 2px solid var(--muted);
-    transform: rotate(45deg);
-    transition: transform .2s;
-  }
-
-  .toc-mobile[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
-  .toc-mobile nav { padding: 0 8px 10px; }
-
-  @media (min-width: 1000px) {
-    .legal { grid-template-columns: 232px minmax(0, 1fr); gap: 64px; }
-    .toc-side {
-      display: block;
-      position: sticky;
-      top: 88px;
-      align-self: start;
-      max-height: calc(100vh - 108px);
-      overflow: auto;
-    }
-    .toc-mobile { display: none; }
-  }
-
-  .article { min-width: 0; max-width: 700px; }
-  .article section + section { margin-top: 44px; }
-
-  .article h2 {
-    margin-bottom: 12px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.4rem;
-    line-height: 1.3;
-    letter-spacing: -.01em;
-    color: var(--ink);
-  }
-
-  .article h3 {
-    margin: 22px 0 8px;
-    font-size: 1.04rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .article p, .article li { font-size: 1.02rem; line-height: 1.75; }
-  .article p + p, .article ul + p, .article p + ul { margin-top: 12px; }
-  .article ul { display: grid; gap: 8px; padding-left: 1.25em; }
-  .article li::marker { color: var(--muted); }
-  .article strong { color: var(--ink); font-weight: 600; }
-
-  .article .contact-box {
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: var(--surface);
-  }
-
-  @media (max-width: 640px) {
-    .page-hero { padding-top: 36px; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/legal.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAMAAAC8EZcfAAAAwFBMVEUkbv7+/v8qcf8YZf9Mh/+Tt/+pxv/H2f/W5P93pP/k7P9lmf+80v9ckv+DrP8LXf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADPkIDuAAAAQHRSTlP+////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdNzXFwAABghJREFUeNrtXOvSqyoM1YSboH7v/7Ybq7YKQbFG65nD+rNn9teB1dwJoVVVUFBQUFBQUFBQUFBQUFBQ8F8EVBUiDv88k50nByAE4BPZDfRE39q6rq18pPCg1/UMifA0ekLVSzxJy55e5XS9hnuMCAd6jalDNA8hmKD3GIKA6Ch6D1GxF5/QNQ14hPhAJejVLT5BfM6m+D1Awz7OJcX3BAECCpPmd0WYBo9XQs3k123Q444xMNZIE+A8P9ZEDGONJJxUrW5VL3KUg7DFj88AJ3KdXAYzlWE/2G7x4yxBKl/AhRsYOCXAlpOdNN+YkPfgND+FXPQS7AYRnnCRHnnYQaO/j2IbBLvz/ksUvxEEfqfiFhj4IXbtNr3a7u2SINjgaX4DPV3vQe3tQ3pxez69DeWbqvexH6vhIvFVMoNeViI1m+IDgK/4bdYf+QoeltJR8INVdvqi+QHY1Hn8ghIHYnkAqjD7wiKECee6wwYJKI/ym2RByCNazL7pgVN2SumX8GtwFc6HEqdV0sHaA2JtwESvt9/VNIAuh54Rbx5eRW4RLyUspRinEp9B/Ccauw4GB4QIOfxk9VkyOu4u/xhHai/5yAcPlK1ZClYrIcXxUi/zWPiF5V98AlVHJLgbYJRYmZmmAzikFlTCEoU18Gm4+VuuhnqnVgFsWQLqAYJL9aFKJ0HItxnHqeL+s9iWx1vIj/oWOLOI3HAA4sC2WfR/dTbGfr2PStrLjvambXHXaPTBXOeDfDvo2RolfaKEtMftbA15RmPheC2IY3tjSK0VmMT33TX/0Rh23Vgcrw7nmmQgGa1vIdufXnXK3vc4e3iK14cq1/pfItxxO3G2uo7XF0gzV05SVrjZPTKCofoXie8cJBH5h0RhAMmD3ZTUGZpbkAj7EJomRF9mdCiw6ZKSpflmqFQSkpnsTcbmAIl8rQVP7y3Kt3P0aCi5BtIadEy7sWU4fCbcWE0EJeE6EOahF0EiY0u+1nS0/mRYa8G+oyPEQTP2El9SMt60h+uPXIIAbhIG8XL5yEuAuXNORuq16c8JMPSdMdDowx2TYyLU1PI0QQ8belRc1vJeLkXrj8snCAafVqQbS2aCPRUI1wRNIjVqpLKlYibYUcuvCX5qnLURGvJkYJhtEIg4E5ZhiXMAHWcs8/1mECYspOIJkRrpQMjrxlHNChhnkiZxEAbybNAxG6GMlw8tX30Iqn2CDTPBpiZKAEGbVfB1aILM00ahDU3lAq21LIKKeQyAcuMwwSiSoKUJauZr9oCLpeqtz2FKRgEcjt7xnU12Y6HsSLtaf3iqzeprA2HkJY4ywnnTlbhJc+Uf5gm9ZDqAKFqENvw/4lzHXHBVdLJzxIE0yNyOiEgs5/VQhIbUkAknBPy2QSJBuo3YMdfUlJcQZZQRwSWfIes1/nkoMpeQR3JtM4yVX4KpXEKIZv90cImThF5i8jpwU2EK9fUE6YPTztzTaAlkn457Ii/Ka2TaoBMa1fpgTnWEEZqcNuvkqoQJqguGGg25OWw08ScWlIZ7vFzHqVZCNNhFNrfYfYTg8e5jphi+GzBx/9JWV8AkrJAewbBitoGmvsUE46AsP8ek+AZ4Mfpk7tAwGW7FYoBj/YLAvLvPpAWaSzQch7yhb07MLRjlKqy2XOii4f14L119GL6mYJqmcQI+sykQXaRd0fhINhiGGc/FzeI8O/MZYAZ6YOCq1w+UulbjE1UweuT13qYriHtEWNsu1Q4fhnfMJbdzh0Q4DfIAdafbXD/avXvz+RJiD/MF8/sSF5PjkfratwWJazfVwegf8yB9cjLXXvsELD3mYZV0QgxiFF0j9XXXw4ej9TGIGx63mGfzyxmDSY533CG/3PlCyn/hnsdLuROuWyOHD2Ro3Y1Pnb9gqODWt2l753VqOuHet3NeHjqfXof3P+3LnaX3JWP3m4f2W49JF64hxe9+B2B4jrtJ0arX1PfvHm6OD3YSU0VmGD38+Y8oTDPyoRy1L2wqxAqe8K55fqzYS+UhZdMJWJ+cnsBx8dxzHNp83M9jwAJVQUFBQUFBQUFBQUFBQUHB/wX/AN+oMYlaFyicAAAAAElFTkSuQmCC" alt="" width="34" height="34">
-        <span>Tofun</span>
-      </a>
-      <a class="header-link" href="/support/">Support</a>
+
+<a class="skip-link" href="#main">Əsas məzmuna keç</a>
+
+<header class="site-header is-solid">
+  <div class="container header-inner">
+    <a href="./" class="brand" aria-label="Tofun ana səhifə">
+      <img class="brand-mark" src="assets/img/logo-mark-blue.png" alt="" width="38" height="38">
+      <span>Tofun</span>
+    </a>
+    <nav class="sub-nav" aria-label="Səhifələr">
+      <a href="support/">Dəstək</a>
+      <a href="privacy.html">Məxfilik</a>
+      <a href="terms.html" aria-current="page">Şərtlər</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <span class="kicker">Hüquqi</span>
+      <h1>İstifadə Şərtləri</h1>
+      <p class="lede">Tofun veb-saytı və mobil tətbiqindən istifadə, rezervasiya, ödəniş və ləğv qaydaları.</p>
+      <div class="doc-meta">
+        <span>Qüvvəyə minmə tarixi: <b>10.09.2026</b></span>
+        <span>Versiya: <b>1.0</b></span>
+        <span>Operator: <b>TOFUN MMC</b></span>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <div class="page-hero">
-      <p class="eyebrow">Legal</p>
-      <h1 class="page-title">Terms of Use</h1>
-      <p class="chip">Effective: 16 September 2026</p>
-      <p class="page-lead">These Terms of Use (“Terms”) govern your access to and use of the Tofun mobile application, website, and related services. By creating an account or using Tofun, you agree to these Terms.</p>
+  <div class="container doc-layout">
+    <nav class="toc" aria-label="Mündəricat">
+      <h2>Mündəricat</h2>
+      <ol><li><a href="#s1"><span>1.</span>Şərtlərin tətbiq sahəsi</a></li><li><a href="#s2"><span>2.</span>Elektron razılıq və kommunikasiya</a></li><li><a href="#s3"><span>3.</span>Anlayışlar</a></li><li><a href="#s4"><span>4.</span>Operator tərəfindən göstərilən xidmətlər</a></li><li><a href="#s5"><span>5.</span>İstifadəçi Hesabı və uyğunluq tələbləri</a></li><li><a href="#s6"><span>6.</span>Xidmətlər və xüsusi xəbərdarlıqlar</a></li><li><a href="#s7"><span>7.</span>Rezervasiya prosesi</a></li><li><a href="#s8"><span>8.</span>Ödəniş və qiymət</a></li><li><a href="#s9"><span>9.</span>Ləğv, Gəlməmə halı və Geri Ödəmə qaydaları</a></li><li><a href="#s10"><span>10.</span>Rezervasiyanın dəyişdirilməsi</a></li><li><a href="#s11"><span>11.</span>Şikayətlər və mübahisələrin ilkin həlli</a></li><li><a href="#s12"><span>12.</span>Rəy, reytinq və İstifadəçi kontenti</a></li><li><a href="#s13"><span>13.</span>Promo kodlar, endirimlər və loyallıq proqramı</a></li><li><a href="#s14"><span>14.</span>Bildirişlər və marketinq kommunikasiyaları</a></li><li><a href="#s15"><span>15.</span>Fərdi məlumatlar və kukilər</a></li><li><a href="#s16"><span>16.</span>Qadağan olunan istifadə halları</a></li><li><a href="#s17"><span>17.</span>Hesabın məhdudlaşdırılması və bloklanması</a></li><li><a href="#s18"><span>18.</span>Platformadan istifadənin dayandırılması və Şərtlərə xitam verilməsi</a></li><li><a href="#s19"><span>19.</span>Əqli mülkiyyət hüquqları</a></li><li><a href="#s20"><span>20.</span>Platformanın əlçatanlığı və texniki məsələlər</a></li><li><a href="#s21"><span>21.</span>Məsuliyyətin bölgüsü</a></li><li><a href="#s22"><span>22.</span>Qarşısıalınmaz qüvvə</a></li><li><a href="#s23"><span>23.</span>Ümumi müddəalar</a></li><li><a href="#s24"><span>24.</span>Şərtlərin dəyişdirilməsi</a></li><li><a href="#s25"><span>25.</span>Tətbiq edilən hüquq və mübahisələrin həlli</a></li><li><a href="#s26"><span>26.</span>Əlaqə məlumatları</a></li></ol>
+    </nav>
+    <article class="doc">
+<p><strong>İstifadə Şərtləri</strong></p>
+<p>Bu Şərtlərin əvvəlki versiyaları ilə ziddiyyət olduqda, Platformada dərc edilmiş son qüvvədə olan versiya tətbiq edilir.</p>
+<p>Bu İstifadə Şərtləri (“Şərtlər”) ToFun əmtəə nişanı altında fəaliyyət göstərən veb-sayt və mobil tətbiqdən (“Platforma”) istifadə qaydalarını tənzimləyir.</p>
+<p>Platformanı idarə edən şəxs: TOFUN MMC(“Operator”). Operatorun VÖEN-i, hüquqi ünvanı və əlaqə məlumatları: 1704267211 , AZ1005, BAKI ŞƏHƏRİ SƏBAİL RAYONU, ƏZİZ ƏLİYEV, ev.29, m.42 , <a href="mailto:info@tofun.app">info@tofun.app</a> .</p>
+<section id="s1">
+<h2><span class="n">1.</span> Şərtlərin tətbiq sahəsi</h2>
+<p class="clause"><span class="cn">1.1.</span><span class="ct">Bu Şərtlər İstifadəçinin Platformaya daxil olması, Platformada Hesab yaratması, Xidmət Təminatçılarını və xidmətləri axtarması, Rezervasiya Sorğusu göndərməsi, onlayn ödəniş etməsi, rəy bildirməsi, promo və loyallıq imkanlarından istifadə etməsi və Platformanın digər funksiyalarından istifadə etməsi hallarına tətbiq olunur.</span></p>
+<p class="clause"><span class="cn">1.2.</span><span class="ct">Bu Şərtlər faktiki xidmətin göstərilməsi üzrə müqaviləni əvəz etmir. Faktiki xidmət üzrə münasibət İstifadəçi ilə müvafiq Xidmət Təminatçısı arasında yaranır.</span></p>
+<p class="clause"><span class="cn">1.3.</span><span class="ct">Platformadan istifadə ilə bağlı Məxfilik Siyasəti, ödəniş səhifəsində və ya rezervasiya zamanı göstərilən əlavə qaydalar və Platformanın sual/cavab hissəsində qeyd olunan məlumatlar bu Şərtlərin ayrılmaz hissəsi hesab olunur.</span></p>
+<p class="clause"><span class="cn">1.4.</span><span class="ct">İstifadəçi bu Şərtlərlə razılaşmırsa, Platformadan istifadə etməməli, Hesab yaratmamalı və Rezervasiya Sorğusu göndərməməlidir.</span></p>
+</section>
+<section id="s2">
+<h2><span class="n">2.</span> Elektron razılıq və kommunikasiya</h2>
+<p class="clause"><span class="cn">2.1.</span><span class="ct">İstifadəçi Platformada Hesab yaratmaqla, OTP Kodu vasitəsilə Hesabını və ya əməliyyatını təsdiqləməklə, “razıyam”, “qəbul edirəm” və ya oxşar məzmunlu düyməni seçməklə, Rezervasiya Sorğusu göndərməklə və ya Platformadan istifadəni davam etdirməklə bu Şərtləri elektron formada qəbul etmiş hesab olunur.</span></p>
+<p class="clause"><span class="cn">2.2.</span><span class="ct">İstifadəçinin bu Şərtləri elektron formada qəbul etməsi onun iradə ifadəsini təsdiq edir və bu Şərtlər İstifadəçi ilə Operator arasında yazılı formada bağlanmış razılaşma kimi qəbul edilir. Platformada tətbiq edilən Hesab qeydiyyatı, mobil nömrə, e-poçt ünvanı, OTP Kodu, cihaz məlumatları, IP ünvanı, İstifadəçi Hesabı və digər texniki identifikasiya vasitələri İstifadəçini müəyyən etməyə və onun bu Şərtlərlə razılaşmasını təsdiq etməyə xidmət edir.</span></p>
+<p class="clause"><span class="cn">2.3.</span><span class="ct">Operator bu Şərtlərin qəbul edilməsi, Rezervasiya, ödəniş, ləğv, Geri Ödəmə, Ödənişə Etiraz və Platformada həyata keçirilən digər əməliyyatlar üzrə elektron qeydləri, sistem loqlarını, təsdiq tarixini, İstifadəçi Hesabı məlumatlarını və digər texniki sübutları saxlaya bilər. Belə elektron qeydlər tərəflər arasında münasibətlərin, İstifadəçinin hərəkətlərinin və Şərtlərin qəbul edilməsinin sübutu kimi istifadə oluna bilər.</span></p>
+<p class="clause"><span class="cn">2.4.</span><span class="ct">Operator İstifadəçiyə bildirişləri Platforma daxilində, e-poçt, SMS və ya İstifadəçinin təqdim etdiyi digər əlaqə vasitələri ilə göndərə bilər.</span></p>
+<p class="clause"><span class="cn">2.5.</span><span class="ct">İstifadəçi əlaqə məlumatlarını aktual saxlamalıdır. Yanlış və ya köhnəlmiş əlaqə məlumatlarına görə bildirişlərin alınmamasına İstifadəçi özü məsuliyyət daşıyır.</span></p>
+</section>
+<section id="s3">
+<h2><span class="n">3.</span> Anlayışlar</h2>
+<p class="clause"><span class="cn">3.1.</span><span class="ct"><strong>Platforma –</strong> ToFun brendi altında fəaliyyət göstərən veb-sayt, mobil tətbiq və İstifadəçilərə Xidmət Təminatçılarını axtarmaq, xidmət seçmək, rezervasiya etmək və Rezervasiya üzrə ödəniş aparmaq imkanı verən digər onlayn funksiyaları əhatə edən rəqəmsal həllər toplusu.</span></p>
+<p class="clause"><span class="cn">3.2.</span><span class="ct"><strong>İstifadəçi –</strong> Platformadan istifadə edən, xidmətləri axtaran, Rezervasiya Sorğusu göndərən və/və ya Rezervasiya üzrə ödəniş edən fiziki şəxs.</span></p>
+<p class="clause"><span class="cn">3.3.</span><span class="ct"><strong>Xidmət Təminatçısı –</strong> Operator tərəfindən Platformaya qəbul edilmiş və Platforma vasitəsilə öz mallarını, xidmətlərini və ya digər təkliflərini İstifadəçilərə təqdim edən üçüncü tərəf hüquqi şəxs, fərdi sahibkar və ya qanunvericiliyə uyğun fəaliyyət göstərən digər şəxs.</span></p>
+<p class="clause"><span class="cn">3.4.</span><span class="ct"><strong>Hesab –</strong> İstifadəçinin Platformada qeydiyyatdan keçməklə yaratdığı və Platformanın funksiyalarından, o cümlədən Rezervasiya, ödəniş, bildiriş, rəy və digər xidmətlərdən istifadə etməsinə imkan verən fərdi İstifadəçi profili.</span></p>
+<p class="clause"><span class="cn">3.5.</span><span class="ct"><strong>Xidmət –</strong> Platformada göstərilən saç kəsimi, baxım, gözəllik, kosmetoloji və digər xidmətlər.</span></p>
+<p class="clause"><span class="cn">3.6.</span><span class="ct"><strong>Rezervasiya –</strong> İstifadəçinin Platforma vasitəsilə seçdiyi xidmət, tarix, saat və xidmət təminatçısı üzrə göndərdiyi və xidmət təminatçısı tərəfindən təsdiq edildikdən sonra qüvvəyə minən xidmət sifarişi.</span></p>
+<p class="clause"><span class="cn">3.7.</span><span class="ct"><strong>Rezervasiya Sorğusu –</strong> İstifadəçinin seçilmiş xidmət, Xidmət Təminatçısı, tarix və saat üzrə Platforma vasitəsilə göndərdiyi sorğu.</span></p>
+<p class="clause"><span class="cn">3.8.</span><span class="ct"><strong>Gəlməmə halı (“no-show”) –</strong> İstifadəçinin Rezervasiya üzrə müəyyən edilmiş vaxtda xidmət yerinə gəlməməsi və ya xidmətin göstərilməsi üçün zəruri olan müddətdə hazır olmaması.</span></p>
+<p class="clause"><span class="cn">3.9.</span><span class="ct"><strong>Ödəniş Xidməti Təchizatçısı –</strong> Platforma üzrə ödənişlərin qəbulunu, emalını, təsdiqini, geri ödənilməsini və ödənişlə bağlı digər texniki və maliyyə əməliyyatlarını təmin edən lisenziyalı ödəniş xidməti təchizatçısı. Bu Şərtlərin qüvvəyə mindiyi tarixə belə xidmətlər Azərbaycan Respublikasının Mərkəzi Bankı tərəfindən verilmiş EPT-021 nömrəli, 17.06.2026 tarixli lisenziya əsasında elektron pul təşkilatı kimi fəaliyyət göstərən “Multi Solutions” MMC tərəfindən təmin olunur. VÖEN – 1307844031.</span></p>
+<p class="clause"><span class="cn">3.10.</span><span class="ct"><strong>OTP Kodu –</strong> İstifadəçinin telefon nömrəsini, Hesabını, əməliyyatını və ya Platformada həyata keçirdiyi digər hərəkəti təsdiqləmək üçün SMS, e-poçt və ya digər rabitə kanalı vasitəsilə göndərilən birdəfəlik təsdiq kodu.</span></p>
+<p class="clause"><span class="cn">3.11.</span><span class="ct"><strong>Ödənişə Etiraz (“chargeback”) –</strong> İstifadəçinin ödəniş alətinin emitenti və ya ödəniş xidməti təchizatçısı vasitəsilə Platforma üzərindən aparılmış ödənişə etiraz etməsi və həmin ödənişin tam və ya qismən geri qaytarılmasını tələb etməsi.</span></p>
+<p class="clause"><span class="cn">3.12.</span><span class="ct"><strong>Geri Ödəmə (“refund”) –</strong> Bu Şərtlərə, tətbiq olunan ləğv qaydalarına və ödəniş xidməti təchizatçısının prosedurlarına uyğun olaraq İstifadəçiyə təsdiqlənmiş ödənişin tam və ya qismən geri qaytarılması.</span></p>
+</section>
+<section id="s4">
+<h2><span class="n">4.</span> Operator tərəfindən göstərilən xidmətlər</h2>
+<p class="clause"><span class="cn">4.1.</span><span class="ct">Operator İstifadəçilərə Platformadan istifadə imkanı verir. Platforma İstifadəçilər ilə Xidmət Təminatçıları arasında əlaqənin qurulmasına, xidmətlərin axtarılmasına, Rezervasiya Sorğularının göndərilməsinə, Rezervasiyalar üzrə ödənişlərin aparılmasına və Rezervasiya ilə bağlı digər texniki funksiyaların həyata keçirilməsinə xidmət edir.</span></p>
+<p class="clause"><span class="cn">4.2.</span><span class="ct">Operator Platforma vasitəsilə Xidmət Təminatçıları tərəfindən təqdim olunan xidmətlərin seçilməsini və Rezervasiya edilməsini asanlaşdırır. Operator həmin xidmətlərin tərəfi deyil, həmin xidmətləri özü göstərmir və Xidmət Təminatçısının adından xidmətin keyfiyyəti, nəticəsi, icrası, vaxtında göstərilməsi, təhlükəsizliyi, gigiyenası, peşəkar səviyyəsi və ya İstifadəçiyə vurula biləcək zərər üzrə məsuliyyət daşımır.</span></p>
+<p class="clause"><span class="cn">4.3.</span><span class="ct">Operator İstifadəçilərə, o cümlədən aşağıdakı funksiyalardan istifadə imkanı yarada bilər:</span></p>
+<ul class="sub"><li>İstifadəçi Hesabının yaradılması və idarə edilməsi;</li><li>Xidmət Təminatçılarının, xidmətlərin, qiymətlərin, ünvanların, mövcud tarix və saatların axtarılması və nəzərdən keçirilməsi;</li><li>Xidmət Təminatçısı tərəfindən göstərilən xidmətlər üzrə Rezervasiya Sorğusunun göndərilməsi;</li><li>Xidmət Təminatçısı tərəfindən təsdiq edilmiş rezervasiyanın Platformada əks etdirilməsi;</li><li>Rezervasiya üzrə ödəniş əməliyyatlarının Ödəniş Xidməti Təchizatçısı vasitəsilə həyata keçirilməsi;</li><li>tətbiq olunan ləğv qaydalarına uyğun olaraq Rezervasiyanın ləğv edilməsi və ya dəyişdirilməsi üçün texniki imkanın yaradılması;</li><li>rezervasiya tarixi, saatı, statusu, ödəniş və digər əməliyyat məlumatları barədə SMS, e-poçt və Platformadaxili bildirişlərin göndərilməsi;</li><li>İstifadəçilərin Xidmət Təminatçıları və göstərilmiş xidmətlər barədə rəy və reytinq yerləşdirməsinə imkan yaradılması;</li><li>promo kod, bonus, loyallıq və ya digər kampaniya mexanizmləri tətbiq edildiyi halda, onlardan istifadə üçün texniki imkanın yaradılması;</li><li>İstifadəçi müraciətlərinin və şikayətlərinin qəbul edilməsi və aidiyyəti üzrə Xidmət Təminatçısına yönləndirilməsi.</li></ul>
+<p class="clause"><span class="cn">4.4.</span><span class="ct">Operator Platformanın işləkliyini təmin etmək üçün ağlabatan tədbirlər görür.</span></p>
+<p class="clause"><span class="cn">4.5.</span><span class="ct">Operator Platformanın texniki işləkliyi, rezervasiya prosesinin təşkili, İstifadəçi Hesabı, bildirişlər və Platforma daxilində təqdim edilən funksiyalar üzrə bu Şərtlərdə nəzərdə tutulan qaydada məsuliyyət daşıyır.</span></p>
+<p class="clause"><span class="cn">4.6.</span><span class="ct">Operator Xidmət Təminatçılarını Platformaya qəbul etməzdən əvvəl məhdud qəbul və uyğunluq yoxlamaları tətbiq edə bilər. Bu yoxlamalar yalnız Platformaya qəbul məqsədi daşıyır və Xidmət Təminatçısının xidmət keyfiyyəti, peşə bacarığı, icazələri, qanunvericiliyə tam uyğunluğu və ya xidmət nəticəsi barədə Operator tərəfindən zəmanət kimi şərh edilmir.</span></p>
+</section>
+<section id="s5">
+<h2><span class="n">5.</span> İstifadəçi Hesabı və uyğunluq tələbləri</h2>
+<p class="clause"><span class="cn">5.1.</span><span class="ct">Platformada rezervasiya etmək üçün İstifadəçi Hesabı yaratmaq məcburidir. Qeydiyyatsız İstifadəçi Platformada axtarış və baxış funksiyalarından istifadə edə bilər, lakin Rezervasiya Sorğusu göndərə bilməz.</span></p>
+<p class="clause"><span class="cn">5.2.</span><span class="ct">Platformadan yalnız 18 yaşına çatmış şəxslər rezervasiya və ödəniş məqsədilə istifadə edə bilərlər. Hesab yaratmaqla İstifadəçi 18 yaşına çatdığını və mülki-hüquqi əqdlər bağlamaq hüququna malik olduğunu təsdiq edir.</span></p>
+<p class="clause"><span class="cn">5.3.</span><span class="ct">Qeydiyyat zamanı İstifadəçidən ad, soyad, mobil nömrə, e-poçt ünvanı, cins, OTP Kodu və Platformanın funksionallığı üçün tələb olunan digər məlumatlar istənilə bilər. Doğum tarixi, profil şəkli və digər əlavə məlumatlar yalnız Platformada göstərildiyi halda könüllü təqdim edilə bilər.</span></p>
+<p class="clause"><span class="cn">5.4.</span><span class="ct">İstifadəçi qeydiyyat və Platformadan istifadə zamanı təqdim etdiyi məlumatların düzgün, aktual və tam olmasına görə məsuliyyət daşıyır. Yanlış və ya saxta məlumatların təqdim edilməsi rezervasiyanın ləğvinə, Hesabın məhdudlaşdırılmasına və ya bloklanmasına səbəb ola bilər.</span></p>
+<p class="clause"><span class="cn">5.5.</span><span class="ct">İstifadəçi Hesab məlumatlarının, OTP Kodlarının və Platformaya giriş vasitələrinin məxfiliyini qorumalıdır. İstifadəçinin Hesabı vasitəsilə həyata keçirilən hərəkətlərə görə İstifadəçi məsuliyyət daşıyır.</span></p>
+<p class="clause"><span class="cn">5.6.</span><span class="ct">İstifadəçi Hesabının silinməsini Platformada mövcud olan funksiya və ya əlaqə kanalları vasitəsilə tələb edə bilər. Hesabın silinməsi nəticəsində məlumatların saxlanması və silinməsi Məxfilik Siyasətinə və tətbiq olunan qanunvericiliyə uyğun həyata keçirilir.</span></p>
+</section>
+<section id="s6">
+<h2><span class="n">6.</span> Xidmətlər və xüsusi xəbərdarlıqlar</h2>
+<p class="clause"><span class="cn">6.1.</span><span class="ct">Platformada təqdim olunan xidmətlərin təsviri, qiyməti, müddəti, mövcud vaxtları, xidmət yeri və xidmətin icrası ilə bağlı digər məlumatlar Xidmət Təminatçıları tərəfindən Platformaya daxil edilir və ya onların təqdim etdiyi məlumatlar əsasında göstərilir.</span></p>
+<p class="clause"><span class="cn">6.2.</span><span class="ct">Operator bu məlumatların dəqiqliyini qorumaq üçün ağlabatan tədbirlər görə bilər, lakin xidmətin məzmunu, qiyməti, müddəti, istifadə olunan materiallar, peşəkar standartlar və xidmətin nəticəsi üzrə əsas məsuliyyət Xidmət Təminatçısına aiddir.</span></p>
+<p class="clause"><span class="cn">6.3.</span><span class="ct">Platformada təqdim olunan bəzi xidmətlər İstifadəçinin sağlamlığına, dəri və saç quruluşuna, allergik reaksiyalarına və ya fərdi fizioloji xüsusiyyətlərinə təsir göstərə bilər. Belə xidmətlərə, o cümlədən kosmetoloji prosedurlar, dəri və saç baxımı, masaj, tatu, pirsinq, kimyəvi vasitələrdən istifadə edilən prosedurlar və oxşar risk daşıyan digər xidmətlər daxil ola bilər. İstifadəçi belə xidmətləri seçməzdən əvvəl öz sağlamlıq vəziyyətini, allergiyalarını, tibbi məhdudiyyətlərini və digər fərdi xüsusiyyətlərini nəzərə almalıdır. Operator həmin xidmətlərin tibbi, kosmetoloji, gigiyenik və ya peşəkar nəticələrinə görə məsuliyyət daşımır.</span></p>
+<p class="clause"><span class="cn">6.4.</span><span class="ct">Operator tibbi məsləhət, analiz, müalicə və ya təcili yardım xidməti göstərmir. Platformada xidmətin yerləşdirilməsi həmin xidmətin tibbi baxımdan uyğunluğu və ya İstifadəçi üçün təhlükəsizliyi barədə Operator tərəfindən zəmanət kimi başa düşülməməlidir.</span></p>
+<p class="clause"><span class="cn">6.5.</span><span class="ct">İstifadəçi xidmət yerinə getməzdən əvvəl xidmətin tərkibi, qiyməti, müddəti, mümkün risklər və xüsusi tələblər barədə Xidmət Təminatçısından əlavə məlumat tələb edə bilər.</span></p>
+</section>
+<section id="s7">
+<h2><span class="n">7.</span> Rezervasiya prosesi</h2>
+<p class="clause"><span class="cn">7.1.</span><span class="ct">İstifadəçi Rezervasiya Sorğusu göndərməzdən əvvəl Platformada müvafiq Rezervasiya ilə bağlı əsas məlumatlar göstərilir. Bu məlumatlara Xidmət Təminatçısının adı və xidmət yeri, seçilmiş xidmətin adı və əsas xüsusiyyətləri, xidmətin qiyməti, tətbiq olunan vergilər və digər məcburi ödənişlər daxil olmaqla yekun ödəniləcək məbləğ, seçilmiş tarix və saat, ödəniş qaydası, ləğv və Geri Ödəmə şərtləri, Gəlməmə halı nəticələri, şikayət qaydası və Rezervasiya üçün mühüm olan digər şərtlər daxildir.</span></p>
+<p class="clause"><span class="cn">7.2.</span><span class="ct">İstifadəçi Platformada Hesabına daxil olduqdan sonra Xidmət Təminatçısını, xidməti, mümkün olduqda konkret xidmət göstərən şəxsi, tarix və saatı seçərək Rezervasiya Sorğusu göndərə bilər.</span></p>
+<p class="clause"><span class="cn">7.3.</span><span class="ct">İstifadəçi Rezervasiya Sorğusunu göndərməzdən əvvəl seçdiyi xidmət, Xidmət Təminatçısı, tarix, saat, qiymət, əlaqə məlumatları və digər rezervasiya məlumatlarını yoxlamaq və texniki imkan olduğu halda düzəltmək imkanına malikdir. İstifadəçi Rezervasiya Sorğusu göndərməklə həmin məlumatların düzgün olduğunu təsdiq edir.</span></p>
+<p class="clause"><span class="cn">7.4.</span><span class="ct">Rezervasiya Sorğusunun Platforma tərəfindən qəbul edilməsi barədə İstifadəçiyə elektron bildiriş göndərilə bilər. Belə bildiriş yalnız Rezervasiya Sorğusunun Platforma tərəfindən alındığını təsdiq edir və Xidmət Təminatçısı tərəfindən təsdiq edilməyənədək Rezervasiya tamamlanmış hesab edilmir.</span></p>
+<p class="clause"><span class="cn">7.5.</span><span class="ct">Rezervasiya yalnız Xidmət Təminatçısı tərəfindən təsdiq edildikdən sonra Təsdiqlənmiş Rezervasiya hesab olunur. Təsdiqlənmiş Rezervasiya barədə məlumat İstifadəçiyə Platforma daxilində, e-poçt, SMS, push bildiriş və ya Platformada göstərilən digər kommunikasiya kanalı vasitəsilə göndərilə bilər.</span></p>
+<p class="clause"><span class="cn">7.6.</span><span class="ct">Operator Rezervasiya Sorğusu, Təsdiqlənmiş Rezervasiya, ləğv, Geri Ödəmə, ödəniş və İstifadəçi tərəfindən qəbul edilmiş Şərtlər barədə elektron qeydləri saxlaya bilər. İstifadəçi Platformada mövcud olan Hesab funksiyaları vasitəsilə aktiv Rezervasiyaları və onlara aid əsas məlumatları nəzərdən keçirə bilər.</span></p>
+<p class="clause"><span class="cn">7.7.</span><span class="ct">İstifadəçi Rezervasiya üzrə təyin edilmiş tarix və saatda xidmət yerində olmalıdır. İstifadəçinin gecikməsi xidmətin qısaldılması, xidmətin göstərilməməsi və/və ya Gəlməmə halı kimi qeyd edilməsi ilə nəticələnə bilər.</span></p>
+<p class="clause"><span class="cn">7.8.</span><span class="ct">Xidmət Təminatçısı xidmət tamamlandıqdan sonra rezervasiya statusunu “tamamlandı”, İstifadəçi gəlmədikdə isə Gəlməmə halı kimi qeyd edə bilər. Mübahisə yarandıqda İstifadəçi Platforma vasitəsilə şikayət göndərə bilər.</span></p>
+</section>
+<section id="s8">
+<h2><span class="n">8.</span> Ödəniş və qiymət</h2>
+<p class="clause"><span class="cn">8.1.</span><span class="ct">Platformada İstifadəçiyə Rezervasiya zamanı göstərilən xidmət haqqı, əgər ödəniş səhifəsində başqa hal açıq göstərilməyibsə, İstifadəçinin həmin xidmət üzrə ödəməli olduğu yekun qiymətdir. Operator İstifadəçidən Platformadan istifadə üçün ayrıca platforma haqqı və ya komissiya tutmur.</span></p>
+<p class="clause"><span class="cn">8.2.</span><span class="ct">İstifadəçi Rezervasiya üzrə ödənişi ödəniş kartı və ya Platformada göstərilən digər onlayn ödəniş üsulları ilə həyata keçirə bilər.</span></p>
+<p class="clause"><span class="cn">8.3.</span><span class="ct">Ödəniş prosesi lisenziyalı ödəniş xidməti təchizatçısı vasitəsilə həyata keçirilir. Operator İstifadəçinin kart məlumatlarını saxlamır və kart məlumatlarının emalını özü həyata keçirmir.</span></p>
+<p class="clause"><span class="cn">8.4.</span><span class="ct">Operator İstifadəçi vəsaitini öz bank hesabında, elektron pul hesabında və ya digər ödəniş hesabında saxlamır və İstifadəçi vəsaitləri üzərində sərəncam vermir. Platforma üzrə ödənişlərin qəbulu, emalı, təsdiqi, bloklanması, geri qaytarılması və Xidmət Təminatçısı ilə hesablaşma Ödəniş Xidməti Təchizatçısının qaydalarına və tətbiq olunan qanunvericiliyə uyğun həyata keçirilir.</span></p>
+<p class="clause"><span class="cn">8.5.</span><span class="ct">Rezervasiya Sorğusu Xidmət Təminatçısı tərəfindən təsdiqləndikdən sonra İstifadəçinin seçdiyi ödəniş üsulu üzrə ödəniş əməliyyatı həyata keçirilir. Xidmət Təminatçısı Rezervasiya Sorğusunu təsdiqləmədiyi halda İstifadəçidən ödəniş tutulmur. Texniki səbəbdən və ya ödəniş zəncirində yaranan xəta nəticəsində vəsait tutulmuş olarsa, həmin məbləğin geri qaytarılması Ödəniş Xidməti Təchizatçısının prosedurlarına uyğun icra olunur.</span></p>
+<p class="clause"><span class="cn">8.6.</span><span class="ct">Ödənişin təsdiqi və ya ödənişə dair elektron qəbz İstifadəçiyə Platforma, e-poçt, ödəniş səhifəsi və ya Ödəniş Xidməti Təchizatçısının sistemi vasitəsilə təqdim edilə bilər. Operator İstifadəçiyə yalnız ödənişin Platforma və ya Ödəniş Xidməti Təchizatçısı vasitəsilə emal edildiyini təsdiq edən məlumat təqdim edir. Faktiki xidmət üzrə qanunvericiliklə tələb olunan fiskal qəbz, elektron qəbz, invoice və ya digər sənədin təqdim edilməsi müvafiq Xidmət Təminatçısının məsuliyyətidir.</span></p>
+<p class="clause"><span class="cn">8.7.</span><span class="ct">Ödəniş zamanı banklar, kart təşkilatları, ödəniş sistemi operatorları, Ödəniş Xidməti Təchizatçısı və digər üçüncü tərəflər tərəfindən tətbiq edilən texniki qaydalar, limitlər, təhlükəsizlik yoxlamaları, imtina əsasları və emal müddətləri tətbiq oluna bilər. Operator həmin üçüncü tərəflərin sistemlərində yaranan gecikmə, imtina, texniki nasazlıq və ya ödənişin emal müddətinə görə məsuliyyət daşımır.</span></p>
+</section>
+<section id="s9">
+<h2><span class="n">9.</span> Ləğv, Gəlməmə halı və Geri Ödəmə qaydaları</h2>
+<p class="clause"><span class="cn">9.1.</span><span class="ct">İstifadəçi Ödənişə Etiraz mexanizmindən sui-istifadə etməməli, eyni tələb üzrə həm ödəniş xidməti təchizatçısı, həm də Platforma vasitəsilə əsassız təkrar Ödənişə Etiraz tələblərini irəli sürməməlidir. Əsassız Ödənişə Etiraz və ya ödəniş pozuntuları Hesabın məhdudlaşdırılmasına səbəb ola bilər.</span></p>
+<p class="clause"><span class="cn">9.2.</span><span class="ct">Təkrar və ya texniki səhv nəticəsində tutulmuş ödənişlər barədə İstifadəçi Platforma vasitəsilə məlumat verə bilər. Operator belə halları ödəniş xidməti təchizatçısı və Xidmət Təminatçısı ilə birlikdə araşdırır və qanunvericiliyə, ödəniş xidməti təchizatçısının qaydalarına və bu Şərtlərə uyğun tədbir görür.</span></p>
+<p class="clause"><span class="cn">9.3.</span><span class="ct">İstifadəçi Rezervasiya Sorğusu göndərməklə seçilmiş xidmətin konkret tarix və saat üçün ayrılmasını, Xidmət Təminatçısı tərəfindən həmin vaxtın İstifadəçi üçün saxlanılmasını və Rezervasiya təsdiq edildikdən sonra Rezervasiya ilə bağlı icra prosesinə başlanılmasını tələb etdiyini təsdiq edir. Bu səbəbdən təsdiqlənmiş Rezervasiyalar üzrə ləğv və Geri Ödəmə qaydaları bu Şərtlərdə göstərilən xidmət göstərən tərəfindən təyin olunmuş müddətə uyğun tətbiq olunur.</span></p>
+<p class="clause"><span class="cn">9.4.</span><span class="ct">Rezervasiya vaxtına ən azı 24 saat qalmış ləğv edilmiş Rezervasiya üzrə ödənilmiş məbləğ İstifadəçiyə tam həcmdə geri qaytarılır. Rezervasiya vaxtına təyin olunmuş müddətdən az qalmış ləğv edilmiş Rezervasiya, habelə Gəlməmə halı üzrə ödənilmiş məbləğ geri qaytarılmır.</span></p>
+<p class="clause"><span class="cn">9.5.</span><span class="ct">Xidmət Təminatçısı Təsdiqlənmiş Rezervasiyanı ləğv etdikdə və ya xidmətin göstərilməsi Xidmət Təminatçısının səbəbindən mümkün olmadıqda, İstifadəçiyə həmin Rezervasiya üzrə ödənilmiş məbləğin tam həcmdə geri qaytarılması üçün tədbir görülür. Geri Ödəmə, bir qayda olaraq, ödənişin aparıldığı ilkin ödəniş alətinə və Ödəniş Xidməti Təchizatçısının prosedurlarına uyğun həyata keçirilir.</span></p>
+<p class="clause"><span class="cn">9.6.</span><span class="ct">Xidmətin keyfiyyəti, xidmətin nəticəsi, xidmətin natamam və ya qüsurlu göstərilməsi, Xidmət Təminatçısının gecikməsi, davranışı, istifadə etdiyi məhsullar, gigiyena, təhlükəsizlik və faktiki xidmətlə bağlı digər iddialar üzrə Geri Ödəmə qərarı Xidmət Təminatçısı tərəfindən verilir. Operator bu prosesdə İstifadəçi ilə Xidmət Təminatçısı arasında kommunikasiya və texniki dəstək vasitəçisi kimi çıxış edə bilər, lakin faktiki xidmətə görə Geri Ödəmə öhdəliyi daşımır.</span></p>
+<p class="clause"><span class="cn">9.7.</span><span class="ct">Operator yalnız öz sübut edilmiş texniki səhvi, Platforma funksiyalarının düzgün işləməməsi və ya Operatorın bu Şərtlərlə üzərinə götürdüyü öhdəliyin pozulması nəticəsində yaranan Geri Ödəmə və ya ödəniş xərclərinə görə qanunvericiliklə müəyyən edilmiş həddə məsuliyyət daşıyır. Xidmətlə və ya Xidmət Təminatçısının hərəkət və ya hərəkətsizliyi ilə bağlı Geri Ödəmə, Ödənişə Etiraz, bank, ödəniş alətinin emitenti və Ödəniş Xidməti Təchizatçısı xərcləri Xidmət Təminatçısının məsuliyyətinə aiddir.</span></p>
+<p class="clause"><span class="cn">9.8.</span><span class="ct">Xidmət Təminatçısı İstifadəçidən Rezervasiya ilə bağlı əlavə ləğv haqqı, Gəlməmə halı haqqı, cərimə, kompensasiya və ya oxşar ödəniş tələb edə bilməz, əgər belə ödəniş Rezervasiya Sorğusu göndərilməzdən əvvəl Platformada İstifadəçiyə açıq şəkildə göstərilməyibsə və İstifadəçi tərəfindən qəbul edilməyibsə. Hər bir halda belə ödəniş qanunvericiliyə uyğun olmalıdır.</span></p>
+<p class="clause"><span class="cn">9.9.</span><span class="ct">Xidmət Təminatçısı öz mülahizəsinə əsasən İstifadəçinin xeyrinə daha əlverişli ləğv, dəyişiklik və ya Geri Ödəmə qərarı qəbul edə bilər. Belə qərar yalnız konkret Rezervasiyaya tətbiq olunur və Operatorun və ya Xidmət Təminatçısının gələcək Rezervasiyalar üzrə eyni qaydanı tətbiq etmək öhdəliyi yaratmır.</span></p>
+<p class="clause"><span class="cn">9.10.</span><span class="ct">İstifadəçi Gəlməmə halı statusu ilə razı deyilsə, Platforma vasitəsilə şikayət təqdim edə bilər. Şikayət zamanı İstifadəçi Rezervasiya məlumatlarını, xidmət yerinə gəldiyini təsdiq edən sübutları və digər aidiyyəti məlumatları təqdim etməlidir. Operator belə şikayəti Xidmət Təminatçısına yönləndirə, Platforma qeydlərini, bildiriş tarixçəsini, Rezervasiya statusunu və tərəflərin təqdim etdiyi məlumatları nəzərə alaraq araşdırmaya texniki dəstək göstərə bilər. Xidmətin faktiki göstərilməsi, İstifadəçinin xidmət yerinə gəlib-gəlməməsi və Gəlməmə halı statusunun düzgünlüyü barədə əsas məlumat və sübutların təqdim edilməsi Xidmət Təminatçısının məsuliyyətidir.</span></p>
+<p class="clause"><span class="cn">9.11.</span><span class="ct">Bu bölmədə nəzərdə tutulan ləğv, Gəlməmə halı və Geri Ödəmə qaydaları qanunvericiliklə İstifadəçiyə verilmiş hüquqları, o cümlədən xidmətin Xidmət Təminatçısı tərəfindən ləğv edilməsi, xidmətin ümumiyyətlə göstərilməməsi, yanlış və ya təkrar ödəniş tutulması, habelə Operatorun sübut edilmiş texniki səhvi nəticəsində yaranan hüquqları məhdudlaşdırmır.</span></p>
+</section>
+<section id="s10">
+<h2><span class="n">10.</span> Rezervasiyanın dəyişdirilməsi</h2>
+<p class="clause"><span class="cn">10.1.</span><span class="ct">Müvafiq xidmət və Xidmət Təminatçısı üçün aktiv olduğu halda, İstifadəçi Platforma vasitəsilə Rezervasiyanın tarixini və/və ya saatını dəyişdirə bilər.</span></p>
+<p class="clause"><span class="cn">10.2.</span><span class="ct">Rezervasiyanın dəyişdirilməsi Xidmət Təminatçısının mövcud vaxtlarından, xidmətin növündən, texniki imkanlardan və Xidmət Təminatçısının təsdiqindən asılıdır.</span></p>
+<p class="clause"><span class="cn">10.3.</span><span class="ct">Rezervasiya vaxtına 24 saatdan az qalmış dəyişiklik tələbi Xidmət Təminatçısı və/və ya Operator tərəfindən qəbul edilmədikdə, rezervasiya dəyişdirilmir.</span></p>
+<p class="clause"><span class="cn">10.4.</span><span class="ct">Rezervasiyanın dəyişdirilməsi qaydaları Platformada ayrıca aktiv edildikdə, İstifadəçiyə dəyişiklikdən əvvəl göstərilən əlavə şərtlər tətbiq olunur.</span></p>
+</section>
+<section id="s11">
+<h2><span class="n">11.</span> Şikayətlər və mübahisələrin ilkin həlli</h2>
+<p class="clause"><span class="cn">11.1.</span><span class="ct">İstifadəçi Platformanın texniki fəaliyyəti, Hesab, ödənişin texniki emalı, rezervasiya statusu və ya Platforma funksiyaları ilə bağlı şikayətləri Operatora ünvanlaya bilər.</span></p>
+<p class="clause"><span class="cn">11.2.</span><span class="ct">Xidmət keyfiyyəti, xidmətin göstərilməməsi, gecikmə, gigiyena, Xidmət Təminatçısının davranışı, yanlış xidmət, zərər, allergik reaksiya və ya faktiki xidmətlə bağlı digər şikayətlər üzrə məsuliyyət Xidmət Təminatçısına aiddir. Operator öz mülahizəsinə əsasən belə şikayətləri Xidmət Təminatçısına yönləndirə, izahat tələb edə və İstifadəçi ilə Xidmət Təminatçısı arasında kommunikasiya yaratmağa kömək edə bilər.</span></p>
+<p class="clause"><span class="cn">11.3.</span><span class="ct">İstifadəçi şikayət təqdim edərkən rezervasiya nömrəsini, tarix və saatı, Xidmət Təminatçısının adını, ödəniş məlumatını, şikayətin mahiyyətini və şikayət üçün ayrılan bölmədə tələb olunan digər məlumatları göstərməlidir. Lazım olduqda foto, ekran görüntüsü və digər sübutlar əlavə edilə bilər.</span></p>
+<p class="clause"><span class="cn">11.4.</span><span class="ct">Operator şikayətləri, bir qayda olaraq, müraciətin daxil olduğu tarixdən 15 iş günü ərzində araşdırmağa və İstifadəçiyə cavab verməyə çalışır. Şikayətin araşdırılması üçün Xidmət Təminatçısından, Ödəniş Xidməti Təchizatçısından, bankdan və ya digər üçüncü şəxsdən məlumat alınması tələb edildikdə, baxış müddəti 15 iş günü müddətinə uzadıla bilər. Bu halda Operator İstifadəçiyə gecikmənin səbəbi barədə məlumat verməyə çalışır.</span></p>
+<p class="clause"><span class="cn">11.5.</span><span class="ct">Operator şikayətin həlli məqsədilə Xidmət Təminatçısının hesabını müvəqqəti məhdudlaşdıra, rezervasiya qəbulunu dayandıra, əlavə məlumat tələb edə və ya İstifadəçi təcrübəsini qorumaq üçün digər ağlabatan tədbirlər görə bilər.</span></p>
+</section>
+<section id="s12">
+<h2><span class="n">12.</span> Rəy, reytinq və İstifadəçi kontenti</h2>
+<p class="clause"><span class="cn">12.1.</span><span class="ct">İstifadəçi yalnız faktiki istifadə etdiyi və ya Rezervasiya çərçivəsində ona göstərilmiş xidmət və müvafiq Xidmət Təminatçısı barədə rəy və reytinq verə bilər. Operator ləğv edilmiş, təsdiqlənməmiş və ya şübhəli Rezervasiyalar üzrə rəy funksiyasını məhdudlaşdıra bilər.</span></p>
+<p class="clause"><span class="cn">12.2.</span><span class="ct">İstifadəçi rəy bildirərkən dürüst, qanuni və üçüncü şəxslərin hüquqlarını pozmayan məlumat paylaşmalıdır. Təhqiredici, böhtan xarakterli, ayrı-seçkilik yaradan, fərdi məlumatları açıqlayan, spam, reklam, yalan və ya qanunsuz rəylər qadağandır.</span></p>
+<p class="clause"><span class="cn">12.3.</span><span class="ct">Operator rəyləri əvvəlcədən təsdiqləməyə borclu deyil. Bununla belə, Operator öz mülahizəsinə əsasən qanunsuz, təhqiredici, yalan, spam, reklam xarakterli, platforma qaydalarını pozan və ya mübahisəli rəyləri silə, gizlədə, redaktə üçün geri qaytara və ya İstifadəçinin rəy funksiyasına çıxışını məhdudlaşdıra bilər.</span></p>
+<p class="clause"><span class="cn">12.4.</span><span class="ct">Rəy və digər İstifadəçi kontenti təqdim etməklə İstifadəçi həmin kontentin Platformada göstərilməsi, saxlanması, texniki işlənilməsi, Xidmət Təminatçısına ötürülməsi və Platformanın keyfiyyətinin yaxşılaşdırılması məqsədilə Operatora ödənişsiz, qeyri-eksklüziv və məhdud istifadə hüququ verir.</span></p>
+<p class="clause"><span class="cn">12.5.</span><span class="ct">İstifadəçi təqdim etdiyi kontentin qanuniliyinə və üçüncü şəxslərin hüquqlarının pozulmasına görə məsuliyyət daşıyır.</span></p>
+</section>
+<section id="s13">
+<h2><span class="n">13.</span> Promo kodlar, endirimlər və loyallıq proqramı</h2>
+<p class="clause"><span class="cn">13.1.</span><span class="ct">Operator Platformada promo kodlar, endirimlər, bonuslar, keşbek, loyallıq balları, tövsiyə (referal) proqramı və ya oxşar kampaniyalar tətbiq edə bilər. Belə imkanlar tətbiq edildikdə, onların ayrıca şərtləri Platformada göstərilə bilər.</span></p>
+<p class="clause"><span class="cn">13.2.</span><span class="ct">Promo və loyallıq imkanları yalnız Platformada göstərilən qaydada istifadə oluna bilər. Onların istifadə müddəti, tətbiq dairəsi, minimum sifariş məbləği, xidmət kateqoriyası və digər məhdudiyyətləri ola bilər.</span></p>
+<p class="clause"><span class="cn">13.3.</span><span class="ct">Operator promo və loyallıq proqramlarını qanunvericiliyə uyğun qaydada dəyişdirə, dayandıra və ya ləğv edə bilər.</span></p>
+<p class="clause"><span class="cn">13.4.</span><span class="ct">Promo kodlardan, bonuslardan və loyallıq proqramından saxta Hesab yaratmaq, texniki boşluqlardan istifadə etmək, bir şəxsin bir neçə Hesab açması və ya digər sui-istifadə yolu ilə istifadə etmək qadağandır.</span></p>
+</section>
+<section id="s14">
+<h2><span class="n">14.</span> Bildirişlər və marketinq kommunikasiyaları</h2>
+<p class="clause"><span class="cn">14.1.</span><span class="ct">Operator İstifadəçiyə Hesabın təsdiqi, rezervasiya statusu, ödəniş, Geri Ödəmə, Ödənişə Etiraz, təhlükəsizlik, şikayət və Platformanın fəaliyyəti ilə bağlı zəruri əməliyyat bildirişləri göndərə bilər. Bu bildirişlər Platformanın düzgün işləməsi, İstifadəçinin Hesab və rezervasiya məlumatlarının idarə edilməsi və Platformadan istifadənin mümkünlüyü üçün zəruri hesab olunur.</span></p>
+<p class="clause"><span class="cn">14.2.</span><span class="ct">Marketinq, kampaniya, endirim, yeni xidmət, loyallıq, reklam və digər kommersiya xarakterli mesajlar İstifadəçiyə qanunvericiliyə uyğun olaraq göndərilir.</span></p>
+<p class="clause"><span class="cn">14.3.</span><span class="ct">İstifadəçi marketinq mesajlarından Platformada mövcud olan tənzimləmələr, mesaj daxilindəki imtina linki, SMS imtina mexanizmi və ya Operatora müraciət vasitəsilə imtina edə bilər. İstifadəçinin marketinq mesajlarından imtinası Hesab, təhlükəsizlik, Rezervasiya, ödəniş, Geri Ödəmə, Ödənişə Etiraz və Platformadan istifadənin mümkünlüyü üçün zəruri əməliyyat bildirişlərinin göndərilməsinə təsir etmir.</span></p>
+</section>
+<section id="s15">
+<h2><span class="n">15.</span> Fərdi məlumatlar və kukilər</h2>
+<p class="clause"><span class="cn">15.1.</span><span class="ct">Operator İstifadəçilərin fərdi məlumatlarını Azərbaycan Respublikasının qanunvericiliyinə və Platformanın Məxfilik Siyasətinə uyğun olaraq toplayır, saxlayır və işləyir.</span></p>
+<p class="clause"><span class="cn">15.2.</span><span class="ct">Fərdi məlumatların kateqoriyaları, işlənilmə məqsədləri, hüquqi əsasları, saxlanma müddətləri, Xidmət Təminatçıları, Ödəniş Xidməti Təchizatçısı, SMS/e-poçt xidməti, bulud xidməti, analitika və digər üçüncü tərəflərlə paylaşım, ölkə xaricinə ötürülmə və İstifadəçi hüquqları Məxfilik Siyasətində göstərilir.</span></p>
+<p class="clause"><span class="cn">15.3.</span><span class="ct">Kukilər, analitika, reklam və oxşar izləmə texnologiyalarından istifadə qaydası Məxfilik Siyasətində və/və ya Platformada təqdim edilən razılıq mexanizmində əks olunur.</span></p>
+<p class="clause"><span class="cn">15.4.</span><span class="ct">Fərdi məlumatlarla bağlı məsələlər üzrə İstifadəçi Məxfilik Siyasətində göstərilən əlaqə kanalları vasitəsilə Operatora müraciət edə bilər.</span></p>
+</section>
+<section id="s16">
+<h2><span class="n">16.</span> Qadağan olunan istifadə halları</h2>
+<p class="clause"><span class="cn">16.1.</span><span class="ct">Saxta, yanlış və ya üçüncü şəxsə məxsus məlumatlarla Hesab yaratmaq;</span></p>
+<p class="clause"><span class="cn">16.2.</span><span class="ct">başqa şəxsin Hesabından icazəsiz istifadə etmək və ya OTP Kodlarını üçüncü şəxslərlə paylaşmaq;</span></p>
+<p class="clause"><span class="cn">16.3.</span><span class="ct">saxta rezervasiya yaratmaq və ya rezervasiyaları sistemli şəkildə ləğv etmək qaydalarından sui-istifadə etmək;</span></p>
+<p class="clause"><span class="cn">16.4.</span><span class="ct">ödəniş, Geri Ödəmə, Ödənişə Etiraz, promo kod, bonus və loyallıq mexanizmlərindən sui-istifadə etmək;</span></p>
+<p class="clause"><span class="cn">16.5.</span><span class="ct">Xidmət Təminatçılarına, Operator əməkdaşlarına və ya digər İstifadəçilərə qarşı təhqir, təhdid, etik qaydalardan kənara çıxan, zorakılıq, ayrı-seçkilik və ya qanunsuz davranış nümayiş etdirmək;</span></p>
+<p class="clause"><span class="cn">16.6.</span><span class="ct">Platformanın texniki təhlükəsizliyini pozmaq, bot, skreyper (məlumat toplayan bot), zərərli proqram, avtomatlaşdırılmış sorğu və ya icazəsiz inteqrasiya vasitələrindən istifadə etmək;</span></p>
+<p class="clause"><span class="cn">16.7.</span><span class="ct">Platformadakı məlumatları icazəsiz surətini çıxarmaq, kommersiya məqsədilə toplamaq və ya üçüncü şəxslərə ötürmək;</span></p>
+<p class="clause"><span class="cn">16.8.</span><span class="ct">qanunvericiliyə, ictimai qaydaya, əxlaq normalarına və ya bu Şərtlərə zidd hərəkətlər etmək.</span></p>
+</section>
+<section id="s17">
+<h2><span class="n">17.</span> Hesabın məhdudlaşdırılması və bloklanması</h2>
+<p class="clause"><span class="cn">17.1.</span><span class="ct">Operator İstifadəçinin bu Şərtləri, Platforma qaydalarını və ya qanunvericiliyi pozduğunu əsaslı şəkildə hesab etdikdə, İstifadəçi Hesabını müvəqqəti məhdudlaşdıra, müəyyən funksiyalara çıxışı dayandıra, rezervasiyaları ləğv edə və ya Hesabı bloklaya bilər.</span></p>
+<p class="clause"><span class="cn">17.2.</span><span class="ct">Hesabın məhdudlaşdırılması və ya bloklanması üçün əsaslar, o cümlədən saxta rezervasiya, ödəniş pozuntusu, əsassız olaraq Ödənişə Etiraz, təhqiredici davranış, saxta rəy, promo sui-istifadəsi, təhlükəsizlik riski və qanunsuz istifadə halları ola bilər.</span></p>
+<p class="clause"><span class="cn">17.3.</span><span class="ct">Hesab məhdudlaşdırıldıqda və ya bloklandıqda, İstifadəçi qanuni əsasla yaranmış ödəniş və digər öhdəliklərindən azad olmur.</span></p>
+<p class="clause"><span class="cn">17.4.</span><span class="ct">İstifadəçi Hesabın məhdudlaşdırılması və ya bloklanması ilə razı deyilsə, Operatora müraciət edə bilər. Operator müraciəti araşdıraraq məhdudiyyətin saxlanılması, dəyişdirilməsi və ya aradan qaldırılması barədə qərar verə bilər.</span></p>
+</section>
+<section id="s18">
+<h2><span class="n">18.</span> Platformadan istifadənin dayandırılması və Şərtlərə xitam verilməsi</h2>
+<p class="clause"><span class="cn">18.1.</span><span class="ct">İstifadəçi istənilən vaxt Platformadan istifadəni dayandıra və Platformada mövcud olan funksiya və ya Operatorun əlaqə kanalları vasitəsilə Hesabının silinməsini tələb edə bilər. Hesabın silinməsi İstifadəçinin silinmə tarixinədək yaranmış ödəniş, Rezervasiya, Geri Ödəmə, Ödənişə Etiraz, şikayət və digər öhdəliklərinə təsir etmir.</span></p>
+<p class="clause"><span class="cn">18.2.</span><span class="ct">Operator İstifadəçiyə Platforma daxilində bildiriş, e-poçt, SMS və ya digər uyğun kommunikasiya kanalı vasitəsilə ən azı 30 təqvim günü əvvəlcədən bildiriş göndərməklə İstifadəçinin Platformadan istifadəsinə və/və ya bu Şərtlər üzrə münasibətlərə xitam verə bilər.</span></p>
+<p class="clause"><span class="cn">18.3.</span><span class="ct">Operator, o cümlədən aşağıdakı hallarda İstifadəçinin Hesabını dərhal ləğv edə və ya Platformadan istifadəsinə xitam verə bilər: saxta və ya yanlış məlumat təqdim edilməsi, təkrar saxta Rezervasiya və ya Gəlməmə halı, ödəniş və ya Geri Ödəmə mexanizmlərindən sui-istifadə, əsassız Ödənişə Etiraz, promo və loyallıq proqramlarından sui-istifadə, digər şəxslərin Hesabından icazəsiz istifadə, təhlükəsizlik riski, Platformaya texniki müdaxilə, qanunsuz fəaliyyət, təhqir, təhdid, zorakılıq və ya Xidmət Təminatçılarına, Operator əməkdaşlarına və digər İstifadəçilərə qarşı qəbuledilməz davranış.</span></p>
+<p class="clause"><span class="cn">18.4.</span><span class="ct">İstifadəçinin Hesabına və ya Platformadan istifadəsinə xitam verildikdə, aktiv Rezervasiyaların statusu bu Şərtlərə, tətbiq olunan ləğv və Geri Ödəmə qaydalarına, Xidmət Təminatçısının qərarına və Ödəniş Xidməti Təchizatçısının prosedurlarına uyğun müəyyən edilir. Hesaba xitam verilməsi İstifadəçiyə qanunla və bu Şərtlərlə aid olan Geri Ödəmə və ya şikayət hüquqlarını aradan qaldırmır.</span></p>
+<p class="clause"><span class="cn">18.5.</span><span class="ct">Operator qanunvericiliklə tələb olunan hallarda, təhlükəsizlik riski olduqda, İstifadəçinin və ya üçüncü şəxslərin hüquqlarının qorunması zəruri olduqda, habelə ödəniş, dələduzluq, sui-istifadə və ya hüquqi risklər mövcud olduqda Hesabın silinməsini və ya xitamı tam icra etməzdən əvvəl müəyyən məlumatları qanunvericiliklə yol verilən müddətdə saxlaya bilər. Belə məlumatların saxlanılması və silinməsi Məxfilik Siyasətinə və tətbiq olunan qanunvericiliyə uyğun həyata keçirilir.</span></p>
+<p class="clause"><span class="cn">18.6.</span><span class="ct">Bu Şərtlərə xitam verilməsi və ya İstifadəçinin Hesabının silinməsi, xarakterinə görə xitamdan sonra da qüvvədə qalmalı olan müddəaların tətbiqini dayandırmır. O cümlədən ödəniş, Geri Ödəmə, Ödənişə Etiraz, şikayətlər, İstifadəçi məzmunu, əqli mülkiyyət, fərdi məlumatların işlənilməsi, məsuliyyətin bölgüsü, məhdudiyyətlər, tətbiq edilən hüquq və mübahisələrin həlli ilə bağlı müddəalar xitamdan sonra da tətbiq oluna bilər.</span></p>
+</section>
+<section id="s19">
+<h2><span class="n">19.</span> Əqli mülkiyyət hüquqları</h2>
+<p class="clause"><span class="cn">19.1.</span><span class="ct">Platformanın dizaynı, proqram təminatı, interfeysi, mətnləri, qrafik elementləri, loqoları, əmtəə nişanları, məlumat bazası və digər məzmun Operatora və/və ya müvafiq hüquq sahiblərinə məxsusdur.</span></p>
+<p class="clause"><span class="cn">19.2.</span><span class="ct">İstifadəçiyə Platformadan yalnız şəxsi və qeyri-kommersiya məqsədilə istifadə etmək üçün məhdud, geri çağırıla bilən, qeyri-eksklüziv və ötürülməyən hüquq verilir.</span></p>
+<p class="clause"><span class="cn">19.3.</span><span class="ct">İstifadəçi tərəfindən Platformanın məzmununun icazəsiz surətinin çıxarılması, dəyişdirilməsi, yayımlanması, satıla bilən məhsul kimi istifadə edilməsi, tərs mühəndislik edilməsi və ya Operatorun yazılı razılığı olmadan kommersiya məqsədilə istifadə edilməsi qadağandır.</span></p>
+</section>
+<section id="s20">
+<h2><span class="n">20.</span> Platformanın əlçatanlığı və texniki məsələlər</h2>
+<p class="clause"><span class="cn">20.1.</span><span class="ct">Operator Platformanın fasiləsiz, təhlükəsiz və xətasız işləməsi üçün ağlabatan tədbirlər görür. Bununla belə, Platformanın hər zaman fasiləsiz və qüsursuz işləyəcəyinə zəmanət verilmir.</span></p>
+<p class="clause"><span class="cn">20.2.</span><span class="ct">Texniki xidmət, yenilənmə, təhlükəsizlik tədbirləri, üçüncü tərəf xidmətlərində nasazlıq, internet bağlantısı, ödəniş xidməti təchizatçısı, ödəniş zəncirində iştirak edən tərəflər, mobil operator, bulud xidməti və ya digər səbəblərdən Platforma müvəqqəti əlçatmaz ola bilər.</span></p>
+<p class="clause"><span class="cn">20.3.</span><span class="ct">Operator Platformanın funksiyalarını, dizaynını, istifadə qaydasını, təhlükəsizlik mexanizmlərini və texniki imkanlarını İstifadəçi təcrübəsini yaxşılaşdırmaq, qanunvericiliyə uyğunluğu təmin etmək və ya biznes ehtiyacları üçün dəyişdirə bilər.</span></p>
+<p class="clause"><span class="cn">20.4.</span><span class="ct">Platformadan kompüter vasitəsilə istifadə etmək üçün İstifadəçinin internetə çıxışı olan cihazdan, e-poçt ünvanından və müasir veb-brauzerdən istifadə etməsi tələb olunur. Platformadan mobil tətbiq vasitəsilə istifadə etmək üçün İstifadəçinin işlək mobil cihazı, internet bağlantısı və tətbiqin dəstəklədiyi Android və ya iOS əməliyyat sistemi olmalıdır.</span></p>
+<p class="clause"><span class="cn">20.5.</span><span class="ct">İstifadəçi Platformadan istifadə üçün tələb olunan cihaz, proqram təminatı, əməliyyat sistemi, brauzer, internet bağlantısı, mobil şəbəkə və digər texniki vasitələrin uyğunluğunu, işləkliyini və təhlükəsizliyini özü təmin edir.</span></p>
+<p class="clause"><span class="cn">20.6.</span><span class="ct">Platformadan istifadə zamanı müəyyən təhlükəsizlik riskləri yarana bilər. Belə risklərə, o cümlədən Hesab məlumatlarının, OTP Kodlarının və ya cihazın üçüncü şəxslərə açıqlanması, cihazın itirilməsi, zərərli proqram təminatı, ictimai Wi-Fi şəbəkələrindən istifadə, brauzer və ya əməliyyat sisteminin köhnə versiyası, habelə İstifadəçinin Hesabına icazəsiz giriş halları daxildir. İstifadəçi Hesab məlumatlarını, OTP Kodlarını və cihazını qorumaq üçün ağlabatan təhlükəsizlik tədbirləri görməlidir.</span></p>
+</section>
+<section id="s21">
+<h2><span class="n">21.</span> Məsuliyyətin bölgüsü</h2>
+<p class="clause"><span class="cn">21.1.</span><span class="ct">Operator yalnız Platformanın öz fəaliyyəti, texniki funksionallığı və bu Şərtlərlə üzərinə götürdüyü öhdəliklərin pozulması üzrə, qanunvericiliklə müəyyən edilmiş həddə məsuliyyət daşıyır.</span></p>
+<p class="clause"><span class="cn">21.2.</span><span class="ct">Faktiki xidmətin göstərilməsi, xidmət keyfiyyəti, xidmət nəticəsi, istifadə olunan məhsullar, gigiyena, təhlükəsizlik, peşəkarlıq, xidmət yerinin vəziyyəti, Xidmət Təminatçısının əməkdaşlarının davranışı və İstifadəçiyə dəyə biləcək zərər üzrə məsuliyyət Xidmət Təminatçısına aiddir.</span></p>
+<p class="clause"><span class="cn">21.3.</span><span class="ct">Qanunla yol verilən həddə Operator İstifadəçinin gözlənilən nəticə əldə etməməsinə, Xidmət Təminatçısının gecikməsinə, xidmətin keyfiyyətindən narazılığa, Xidmət Təminatçısının ləğvinə, Xidmət Təminatçısının yanlış məlumatına və ya İstifadəçinin xidmətlə bağlı subyektiv gözləntisinə görə məsuliyyət daşımır.</span></p>
+<p class="clause"><span class="cn">21.4.</span><span class="ct">Operator dolayı zərərlərə, əldən çıxmış faydaya, reputasiya itkisinə, biznes imkanlarının itirilməsinə və üçüncü tərəf xidmətlərində yaranan nasazlıqlara görə qanunla yol verilən həddə məsuliyyət daşımır.</span></p>
+<p class="clause"><span class="cn">21.5.</span><span class="ct">Bu Şərtlərin heç bir müddəası istehlakçı hüquqlarının müdafiəsi, fərdi məlumatların qorunması və digər qanunvericilik normaları ilə İstifadəçiyə verilmiş hüquqları məhdudlaşdıran şəkildə şərh edilmir.</span></p>
+</section>
+<section id="s22">
+<h2><span class="n">22.</span> Qarşısıalınmaz qüvvə</h2>
+<p class="clause"><span class="cn">22.1.</span><span class="ct">Operator öz ağlabatan nəzarətindən kənar olan, qabaqcadan görülməsi və ya qarşısının alınması mümkün olmayan hadisələr nəticəsində Platformanın fəaliyyətində yaranan fasilə, gecikmə, məhdudiyyət, məlumat itkisi, əməliyyatın tamamlanmaması, bildirişlərin gec çatması, ödənişin emalında gecikmə və ya bu Şərtlər üzrə öhdəliklərin tam və ya qismən icra edilməməsinə görə məsuliyyət daşımır. Belə hallara, o cümlədən təbii fəlakətlər, yanğın, daşqın, zəlzələ, epidemiya və ya pandemiya, müharibə, hərbi əməliyyatlar, terror aktları, kütləvi iğtişaşlar, dövlət orqanlarının qərarları və ya məhdudiyyətləri, fövqəladə vəziyyət, internet, mobil rabitə, telekommunikasiya və ya hostinq xidmətlərində nasazlıq, üçüncü tərəf texniki təchizatçıların fəaliyyətində fasilə, ödəniş sistemlərinin, bankların və ya Ödəniş Xidməti Təchizatçısının sistemlərində dayanma və ya gecikmə, kiberhücum, zərərli proqram təminatı, DDoS hücumu, elektrik enerjisinin kəsilməsi, avadanlıq və proqram təminatı nasazlığı, tətbiq mağazalarının, xəritə, SMS, e-poçt, push bildiriş, bulud texnologiyaları və analitika xidmətlərinin fəaliyyətində pozuntu və digər oxşar hallar daxildir. Operator belə halların təsirini azaltmaq üçün ağlabatan tədbirlər görə bilər, lakin həmin halların nəticələrinə, üçüncü şəxslərin hərəkət və ya hərəkətsizliyinə, həmçinin Platformadan müvəqqəti istifadə mümkünsüzlüyünə görə İstifadəçiyə kompensasiya ödəmək öhdəliyi daşımır.</span></p>
+<p class="clause"><span class="cn">22.2.</span><span class="ct">Qarşısıalınmaz qüvvə halı Platformanın fəaliyyətinə təsir etdikdə, Operator İstifadəçiləri ağlabatan mümkün olduğu hallarda məlumatlandırmağa və xidmətin bərpası üçün tədbirlər görməyə çalışır.</span></p>
+</section>
+<section id="s23">
+<h2><span class="n">23.</span> Ümumi müddəalar</h2>
+<p class="clause"><span class="cn">23.1.</span><span class="ct">Bu Şərtlərin hər hansı müddəasının etibarsız, qanunsuz və ya icra edilə bilməyən hesab edilməsi, həmin müddəanın mümkün olduğu həddə qanunvericiliyə uyğun şəkildə tətbiqinə mane olmur və Şərtlərin digər müddəalarının etibarlılığına təsir etmir.</span></p>
+<p class="clause"><span class="cn">23.2.</span><span class="ct">Operatorın bu Şərtlər üzrə hər hansı hüququndan dərhal istifadə etməməsi, həmin hüquqdan imtina etməsi kimi qiymətləndirilmir. Operatorın hər hansı pozuntuya münasibətdə tədbir görməməsi gələcəkdə eyni və ya oxşar pozuntuya qarşı tədbir görmək hüququnu məhdudlaşdırmır.</span></p>
+<p class="clause"><span class="cn">23.3.</span><span class="ct">İstifadəçi Operatorun əvvəlcədən yazılı razılığı olmadan bu Şərtlər üzrə hüquq və öhdəliklərini üçüncü şəxsə ötürə bilməz. Operator Platformanın idarə edilməsi, biznesin transferi, yenidən təşkili, xidmətlərin başqa hüquqi şəxsə keçirilməsi və ya digər qanuni əsaslarla bu Şərtlər üzrə hüquq və öhdəliklərini İstifadəçinin razılığı olmadan üçüncü şəxsə ötürə bilər.</span></p>
+<p class="clause"><span class="cn">23.4.</span><span class="ct">Bu Şərtlərlə Rezervasiya zamanı İstifadəçiyə açıq şəkildə göstərilən xüsusi qaydalar arasında ziddiyyət olduqda, yalnız həmin konkret Rezervasiya üzrə xüsusi qaydalar üstün tətbiq edilir.</span></p>
+<p class="clause"><span class="cn">23.5.</span><span class="ct">Bu Şərtlərdəki başlıqlar yalnız rahat oxunuş üçün istifadə olunur və Şərtlərin məzmununun şərhinə təsir etmir.</span></p>
+<p class="clause"><span class="cn">23.6.</span><span class="ct">Bu Şərtlərin başqa dilə tərcüməsi təqdim edildikdə, ziddiyyət və ya uyğunsuzluq halında Azərbaycan dilindəki versiyaya üstünlük verilir.</span></p>
+</section>
+<section id="s24">
+<h2><span class="n">24.</span> Şərtlərin dəyişdirilməsi</h2>
+<p class="clause"><span class="cn">24.1.</span><span class="ct">Operator bu Şərtləri qanunvericilikdə dəyişiklik, Platforma funksiyalarının yenilənməsi, ödəniş və rezervasiya modelində dəyişiklik, təhlükəsizlik tələbləri və ya biznes ehtiyacları ilə əlaqədar dəyişdirə bilər.</span></p>
+<p class="clause"><span class="cn">24.2.</span><span class="ct">Dəyişikliklər Platformada dərc edildiyi tarixdən və ya bildirişdə göstərilən tarixdən qüvvəyə minir. Əhəmiyyətli dəyişikliklər barədə İstifadəçiyə Platforma, e-poçt və ya digər uyğun kanal vasitəsilə məlumat verilə bilər.</span></p>
+<p class="clause"><span class="cn">24.3.</span><span class="ct">Dəyişikliklər qüvvəyə mindikdən sonra Platformadan istifadəni davam etdirməklə İstifadəçi yenilənmiş Şərtlərlə razılaşmış hesab olunur. İstifadəçi dəyişikliklərlə razı deyilsə, Platformadan istifadəni dayandırmalı və Hesabının silinməsini tələb edə bilər.</span></p>
+<p class="clause"><span class="cn">24.4.</span><span class="ct">Rezervasiyalar üzrə İstifadəçiyə daha əlverişsiz nəticə yaradan dəyişikliklər, qanunla başqa hal nəzərdə tutulmadıqda, həmin rezervasiyalara geriyə tətbiq edilmir.</span></p>
+</section>
+<section id="s25">
+<h2><span class="n">25.</span> Tətbiq edilən hüquq və mübahisələrin həlli</h2>
+<p class="clause"><span class="cn">25.1.</span><span class="ct">Bu Şərtlər Azərbaycan Respublikasının qanunvericiliyinə uyğun tənzimlənir və şərh olunur.</span></p>
+<p class="clause"><span class="cn">25.2.</span><span class="ct">Tərəflər Platformadan istifadə, rezervasiya, ödəniş, Geri Ödəmə, Ödənişə Etiraz və İstifadəçi Hesabı ilə bağlı mübahisələr ilkin olaraq danışıqlar və şikayət mexanizmi vasitəsilə həll etməyə çalışırlar.</span></p>
+<p class="clause"><span class="cn">25.3.</span><span class="ct">İstifadəçinin istehlakçı hüquqları, ödəniş əməliyyatları, fərdi məlumatlar və digər qanunvericilik normaları üzrə aidiyyəti dövlət orqanlarına və ya məhkəməyə müraciət etmək hüququ məhdudlaşdırılmır.</span></p>
+<p class="clause"><span class="cn">25.4.</span><span class="ct">Tərəflər arasında razılaşma əldə edilmədikdə, mübahisələr Azərbaycan Respublikasının səlahiyyətli məhkəmələrində həll edilir.</span></p>
+</section>
+<section id="s26">
+<h2><span class="n">26.</span> Əlaqə məlumatları</h2>
+<p class="clause"><span class="cn">26.1.</span><span class="ct">Operator ilə əlaqə üçün aşağıdakı kanallardan istifadə edilə bilər:</span></p>
+<ul class="sub"><li>Operator: TOFUN MMC</li><li>VÖEN: 1704267211</li><li>Hüquqi ünvan: AZ1005 , BAKI ŞƏHƏRİ SƏBAİL RAYONU, BAKI ŞƏHƏRİ SƏBAİL RAYONU, ƏZİZ ƏLİYEV , Ev 29, Mənzil 42</li><li>E-poçt: <a href="mailto:info@tofun.app">info@tofun.app</a></li><li>Telefon / çağrı mərkəzi: <a href="tel:+994505014484">+994 50 501 44 84</a></li><li>Platforma dəstək bölməsi: <a href="mailto:info@tofun.app">info@tofun.app</a></li></ul>
+<p class="clause"><span class="cn">26.2.</span><span class="ct">Rəsmi müraciətlərdə İstifadəçi ad, soyad, əlaqə məlumatı, rezervasiya nömrəsi və müraciətin mahiyyətini göstərməlidir.</span></p>
+</section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="./" class="brand">
+          <img class="brand-mark" src="assets/img/logo-mark-white.png" alt="" width="38" height="38">
+          <span>Tofun</span>
+        </a>
+        <p>Randevu ilə işləyən bizneslər üçün gündəlik idarəetmə tətbiqi.</p>
+        <a href="mailto:info@tofun.app" class="footer-mail">info@tofun.app</a>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/tofun.app/" target="_blank" rel="noopener" aria-label="Tofun — Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61593853422271" target="_blank" rel="noopener" aria-label="Tofun — Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+          <a href="https://www.linkedin.com/company/tofun" target="_blank" rel="noopener" aria-label="Tofun — LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.9H3.8V20h3.1V8.9ZM5.3 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM20.2 13.6c0-3-1.6-4.9-4.2-4.9-1.4 0-2.4.7-2.9 1.5V8.9H10V20h3.1v-5.6c0-1.5.6-2.6 2-2.6s1.9 1.1 1.9 2.6V20h3.2v-6.4Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Məhsul</h4>
+        <a href="./#imkanlar">İmkanlar</a>
+        <a href="./#sahelar">Sahələr</a>
+        <a href="./#musterilar">Müştərilər üçün</a>
+        <a href="./#suallar">Suallar</a>
+      </div>
+      <div class="footer-col">
+        <h4>Şirkət</h4>
+        <a href="./#qiymet">Qiymət</a>
+        <a href="support/">Dəstək</a>
+        <a href="mailto:info@tofun.app">Əlaqə</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hüquqi</h4>
+        <a href="privacy.html">Məxfilik Siyasəti</a>
+        <a href="terms.html">İstifadə Şərtləri</a>
+      </div>
     </div>
-
-    <details class="toc-mobile">
-      <summary>Contents</summary>
-      <nav class="toc" aria-label="Contents"><ol>
-          <li><a href="#the-tofun-service">1. The Tofun service</a></li>
-          <li><a href="#eligibility-and-accounts">2. Eligibility and accounts</a></li>
-          <li><a href="#bookings-and-provider-services">3. Bookings and provider services</a></li>
-          <li><a href="#prices-payments-and-refunds">4. Prices, payments, and refunds</a></li>
-          <li><a href="#cancellations-and-no-shows">5. Cancellations and no-shows</a></li>
-          <li><a href="#acceptable-use">6. Acceptable use</a></li>
-          <li><a href="#reviews-and-user-content">7. Reviews and user content</a></li>
-          <li><a href="#intellectual-property">8. Intellectual property</a></li>
-          <li><a href="#third-party-services">9. Third-party services</a></li>
-          <li><a href="#suspension-and-termination">10. Suspension and termination</a></li>
-          <li><a href="#service-availability-and-disclaimers">11. Service availability and disclaimers</a></li>
-          <li><a href="#limitation-of-liability">12. Limitation of liability</a></li>
-          <li><a href="#privacy">13. Privacy</a></li>
-          <li><a href="#governing-law-and-disputes">14. Governing law and disputes</a></li>
-          <li><a href="#changes-to-these-terms">15. Changes to these Terms</a></li>
-          <li><a href="#contact">16. Contact us</a></li>
-        </ol></nav>
-    </details>
-
-    <div class="legal">
-      <aside class="toc-side">
-        <p class="toc-title">On this page</p>
-        <nav class="toc" aria-label="On this page"><ol>
-          <li><a href="#the-tofun-service">1. The Tofun service</a></li>
-          <li><a href="#eligibility-and-accounts">2. Eligibility and accounts</a></li>
-          <li><a href="#bookings-and-provider-services">3. Bookings and provider services</a></li>
-          <li><a href="#prices-payments-and-refunds">4. Prices, payments, and refunds</a></li>
-          <li><a href="#cancellations-and-no-shows">5. Cancellations and no-shows</a></li>
-          <li><a href="#acceptable-use">6. Acceptable use</a></li>
-          <li><a href="#reviews-and-user-content">7. Reviews and user content</a></li>
-          <li><a href="#intellectual-property">8. Intellectual property</a></li>
-          <li><a href="#third-party-services">9. Third-party services</a></li>
-          <li><a href="#suspension-and-termination">10. Suspension and termination</a></li>
-          <li><a href="#service-availability-and-disclaimers">11. Service availability and disclaimers</a></li>
-          <li><a href="#limitation-of-liability">12. Limitation of liability</a></li>
-          <li><a href="#privacy">13. Privacy</a></li>
-          <li><a href="#governing-law-and-disputes">14. Governing law and disputes</a></li>
-          <li><a href="#changes-to-these-terms">15. Changes to these Terms</a></li>
-          <li><a href="#contact">16. Contact us</a></li>
-        </ol></nav>
-      </aside>
-      <article class="article">
-        <section id="the-tofun-service"><h2>1. The Tofun service</h2><p>Tofun helps users discover beauty and wellness businesses or professionals, view services and availability, and request or manage appointments. Unless expressly stated otherwise, participating businesses and professionals are independent providers responsible for the services they offer. Tofun is not the provider of those beauty or wellness services.</p></section>
-        <section id="eligibility-and-accounts"><h2>2. Eligibility and accounts</h2><p>You must be legally capable of entering into these Terms and meet the minimum age required by applicable law. You agree to provide accurate information, keep it current, protect your login credentials, and promptly notify us of suspected unauthorized access. You are responsible for activity carried out through your account unless applicable law provides otherwise.</p></section>
-        <section id="bookings-and-provider-services"><h2>3. Bookings and provider services</h2><p>A booking request is subject to provider availability and confirmation. Service descriptions, duration, availability, prices, staff information, and other provider content are supplied by the relevant provider. Providers are responsible for performing services professionally, safely, and in accordance with applicable law.</p><p>You should communicate relevant allergies, sensitivities, medical conditions, or accessibility needs directly to the provider before receiving a service. Tofun does not provide medical advice and does not guarantee that any service is suitable for you.</p></section>
-        <section id="prices-payments-and-refunds"><h2>4. Prices, payments, and refunds</h2><p>Prices and applicable fees will be shown before booking or payment where supported. Payments may be processed by an authorized third-party payment provider under its own terms and privacy policy. You authorize applicable charges when you confirm a paid transaction.</p><p>Refunds, deposits, no-show fees, and cancellation charges depend on the terms displayed during booking and applicable law. The relevant provider may be responsible for refunds relating to services it supplies. Tofun may assist with communication but does not guarantee a particular outcome.</p></section>
-        <section id="cancellations-and-no-shows"><h2>5. Cancellations and no-shows</h2><p>You may cancel or change a booking using the available app controls, subject to the cancellation terms shown at booking. Late cancellation or failure to attend may result in a charge where disclosed and permitted by law. A provider may cancel or reschedule an appointment; when that happens, you will be notified using available contact details.</p></section>
-        <section id="acceptable-use"><h2>6. Acceptable use</h2><p>You must not:</p><ul><li>use Tofun unlawfully, fraudulently, or to harm another person;</li><li>provide false information, impersonate another person, or misuse payment methods;</li><li>interfere with security, availability, or operation of the service;</li><li>scrape, reverse engineer, copy, or exploit Tofun except where applicable law permits;</li><li>upload unlawful, harmful, infringing, or misleading content; or</li><li>harass providers, users, or support personnel.</li></ul></section>
-        <section id="reviews-and-user-content"><h2>7. Reviews and user content</h2><p>If Tofun allows reviews, images, or other content, you retain ownership of your content while granting Tofun a non-exclusive, worldwide, royalty-free license to host, reproduce, display, and use it as needed to operate and improve the service. You must have the rights needed to submit the content. We may remove content that violates these Terms, law, or the rights and safety of others.</p></section>
-        <section id="intellectual-property"><h2>8. Intellectual property</h2><p>Tofun and its software, design, branding, text, and other platform content are owned by or licensed to Tofun and protected by applicable intellectual-property laws. These Terms grant you a limited, personal, non-exclusive, non-transferable, revocable right to use Tofun for its intended purpose.</p></section>
-        <section id="third-party-services"><h2>9. Third-party services</h2><p>Tofun may link to or rely on providers, payment services, maps, authentication, communications, analytics, or other third-party services. Their terms and privacy practices may apply. Tofun is not responsible for third-party services outside our reasonable control.</p></section>
-        <section id="suspension-and-termination"><h2>10. Suspension and termination</h2><p>You may stop using Tofun at any time and may request account deletion as described in our <a href="/privacy.html#choices">Privacy Policy</a>. We may restrict or terminate access when reasonably necessary to address fraud, security risks, unlawful conduct, repeated violations, non-payment, or material breach of these Terms. Where appropriate, we will provide notice and an opportunity to resolve the issue.</p></section>
-        <section id="service-availability-and-disclaimers"><h2>11. Service availability and disclaimers</h2><p>We work to keep Tofun reliable, but availability may be interrupted by maintenance, technical problems, provider actions, or events outside our control. To the maximum extent permitted by law, Tofun is provided “as is” and “as available,” without warranties not expressly stated in these Terms. Nothing in these Terms excludes consumer rights that cannot lawfully be excluded.</p></section>
-        <section id="limitation-of-liability"><h2>12. Limitation of liability</h2><p>To the maximum extent permitted by applicable law, Tofun will not be liable for indirect, incidental, special, consequential, or punitive losses, or loss of profits, data, goodwill, or opportunity arising from use of the service. Tofun is not responsible for acts, omissions, quality, safety, or suitability of independent providers. Any limitation applies only to the extent allowed by law and does not exclude liability that cannot legally be limited.</p></section>
-        <section id="privacy"><h2>13. Privacy</h2><p>Our <a href="/privacy.html">Privacy Policy</a> explains how we handle personal information. By using Tofun, you acknowledge that policy.</p></section>
-        <section id="governing-law-and-disputes"><h2>14. Governing law and disputes</h2><p>These Terms are governed by the laws of the Republic of Azerbaijan, without prejudice to mandatory consumer protections that apply in your country of residence. We encourage you to contact us first so we can try to resolve a concern informally. Disputes will be handled by the competent courts unless applicable law requires another forum.</p></section>
-        <section id="changes-to-these-terms"><h2>15. Changes to these Terms</h2><p>We may update these Terms to reflect changes to Tofun, law, or business practices. We will publish the revised Terms with a new effective date and provide additional notice where required. Continued use after the effective date means you accept the revised Terms, unless applicable law requires explicit consent.</p></section>
-        <section class="contact-box" id="contact"><h2>16. Contact us</h2><p>Questions about these Terms may be sent to <a href="mailto:info@tofun.app">info@tofun.app</a>.</p><p>Website: <a href="https://tofun.app">tofun.app</a></p></section>
-      </article>
+    <div class="footer-bottom">
+      <span>© 2026 TOFUN MMC. Bütün hüquqlar qorunur.</span>
+      <span>Bakı, Azərbaycan</span>
     </div>
-  </main>
+  </div>
+</footer>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav class="footer-links" aria-label="Pages">
-        <a href="/support/">Support</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html" aria-current="page">Terms of Use</a>
-        <a href="/">tofun.app</a>
-      </nav>
-      <span>© <span class="year">2026</span> Tofun</span>
-    </div>
-  </footer>
-
-<script>
-  (function () {
-    document.querySelectorAll('.year').forEach(function (y) { y.textContent = new Date().getFullYear(); });
-
-    // the mobile contents list closes once a section is picked
-    document.querySelectorAll('.toc-mobile a').forEach(function (a) {
-      a.addEventListener('click', function () { a.closest('details').open = false; });
-    });
-
-    // highlight the section being read in the side contents
-    var links = document.querySelectorAll('.toc-side a');
-    var sections = document.querySelectorAll('.article section[id]');
-    if (!('IntersectionObserver' in window) || !links.length) return;
-    var byId = {};
-    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-    var inView = {};
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { inView[e.target.id] = e.isIntersecting; });
-      var current = null;
-      sections.forEach(function (s) { if (!current && inView[s.id]) current = s.id; });
-      if (current) links.forEach(function (a) { a.classList.toggle('active', a === byId[current]); });
-    }, { rootMargin: '-90px 0px -55% 0px' });
-    sections.forEach(function (s) { io.observe(s); });
-  })();
-</script>
 </body>
 </html>
