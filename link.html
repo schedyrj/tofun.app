@@ -2,12 +2,13 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<title>Tofun</title>
-<meta name="description" content="Rezervasiya linki — Tofun tətbiqində açılır.">
+<title>Tofun — onlayn rezervasiya</title>
+<meta name="description" content="Boş vaxtı seçin və bir neçə toxunuşla rezervasiya edin — qeydiyyat lazım deyil.">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tofun">
 <meta property="og:title" content="Tofun — onlayn rezervasiya">
@@ -16,458 +17,1460 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+  // iOS Safari-nin "Tətbiqdə aç / Yüklə" zolağı. `app-argument` — tətbiq bu linki
+  // açır (DeepLinkService). Meta parse vaxtı oxunur, ona görə burada yazılır.
+  document.write('<meta name="apple-itunes-app" content="app-id=6814100201, app-argument=' +
+    encodeURI(location.origin + location.pathname) + '">');
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEUkbf79/f8ocv4WZP9MiP+Rtv/I2v+syP91o/8HWv9ckv9om//X5P/i6/+DrP8lbf690/8AT/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkPYlrAAAAIHRSTlP7//7////////////////d//8AAAAAAAAAAAAAAAAAAAQB8m0AAAEZSURBVHjapZPbsoMgDEVJNpEAYtv//9mTiMd6q30oM45AVu4hPDjcLH7Yd7scurXwAwDcAghF+TOAoCORYA8A3artoomJyhYAuIhEdLmLZwP/ABCT340dEN9PeAPgJ3Wl7G6gRC3mtUi8mDSlHNMgAYVo4ETDCmiXxzyTA7if2+qCq5YZeC7RdWCThXm2xEowdTcSBg84YlsoWBbVTMvLUojijvalxmRCA5LHUdWBfbNQTchLhNUOjQ8Ae5nMd7RNMYD42M1md2Z6NIjlAvAoNXv4Fof/Di7mIBocS3NlE04TNXqBcwiZm1ftBHgHTFE19V6eZ7J3uS/F1dBCW2+SMK6nGlxFpsjAx7HHezB/fzgb4Mvj/fb8/wABewbTQ2CPVgAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.tofun.app" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
+  /* Saytın "Soft Bounce" dili (assets/css/style.css): Quicksand + Plus Jakarta Sans,
+     bir mavi, dərin mavi mürəkkəb, iri yumşaq künclər, mavi çalarlı kölgələr. */
   :root {
-    --bg: #ffffff;
-    --surface: #f7f8fa;
-    --line: #e6e9ef;
-    --line-strong: #cfd5df;
-    --ink: #111827;
-    --text: #374151;
-    --muted: #6b7280;
+    --ink: #0e1b3d;
+    --ink-2: #1d2c56;
+    --ink-3: #4b5c86;
+    --muted: #7d8aa8;
+    --paper: #ffffff;
+    --bg: #f5f7ff;
+    --mist: #f3f6ff;
+    --mist-2: #e9efff;
+    --line: #e3e9fb;
+    --line-2: #ccd9f5;
+    --blue-050: #eef3ff;
+    --blue-100: #dbe6ff;
     --blue: #256eff;
-    --link: #1a5ae0;
-    --blue-soft: #eef3ff;
-    --wa: #15803d;
-    --wa-hover: #116a32;
-    --wa-soft: #ebf7ef;
+    --blue-600: #1a5ae0;
+    --blue-700: #1447b5;
+    --green: #12805c;
+    --green-soft: #e6f6ef;
+    --amber: #a35f00;
+    --amber-soft: #fff3dc;
+    --red: #c8323b;
+    --red-soft: #fdecee;
     --display: 'Quicksand', 'Plus Jakarta Sans', system-ui, sans-serif;
     --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --r-xs: 12px;
+    --r-sm: 16px;
+    --r-md: 22px;
+    --r-lg: 28px;
+    --sh-1: 0 1px 2px rgba(14,27,61,.04), 0 4px 12px -4px rgba(37,110,255,.10);
+    --sh-2: 0 2px 6px rgba(14,27,61,.04), 0 20px 44px -18px rgba(37,110,255,.28);
+    --sh-blue: 0 10px 24px -10px rgba(37,110,255,.55);
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --bounce: cubic-bezier(.34, 1.46, .64, 1);
+    --bar: 0px;
     color-scheme: light only;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; }
   [hidden] { display: none !important; }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 88px;
-  }
-
+  html { -webkit-text-size-adjust: 100%; }
   body {
     min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     font-family: var(--sans);
     font-size: 1rem;
-    line-height: 1.65;
-    color: var(--text);
+    line-height: 1.55;
+    color: var(--ink-2);
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-
-  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-
-  :focus-visible {
-    outline: 3px solid rgba(37, 110, 255, .45);
-    outline-offset: 2px;
-    border-radius: 8px;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  a { color: var(--blue-600); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid rgba(37,110,255,.45); outline-offset: 2px; border-radius: 10px; }
 
   /* ---------- header ---------- */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: #fff;
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,.92);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
     border-bottom: 1px solid var(--line);
   }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    height: 64px;
+  .top-inner {
+    max-width: 620px; margin: 0 auto; padding: 0 16px;
+    height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink);
-    text-decoration: none;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.3rem;
-    letter-spacing: -.01em;
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none;
+    font-family: var(--display); font-weight: 700; font-size: 1.22rem; letter-spacing: -.01em; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; }
+  .open-app {
+    display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px;
+    border-radius: 999px; background: var(--blue); color: #fff; font-weight: 700; font-size: .9rem;
+    text-decoration: none; box-shadow: var(--sh-blue); white-space: nowrap;
+    transition: transform .25s var(--bounce), background-color .15s;
   }
+  .open-app:hover { background: var(--blue-600); }
+  .open-app:active { transform: scale(.96); }
+  .open-app svg { width: 16px; height: 16px; }
 
-  .brand img { width: 34px; height: 34px; border-radius: 10px; }
-
-  .header-link {
-    padding: 8px 12px;
-    border-radius: 10px;
-    color: var(--text);
-    font-size: .95rem;
-    font-weight: 600;
-    text-decoration: none;
+  /* ---------- layout ---------- */
+  main { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 16px 16px calc(120px + var(--bar)); }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md);
+    box-shadow: var(--sh-1); margin-top: 14px; overflow: hidden;
   }
+  .pad { padding: 18px; }
+  .muted { color: var(--muted); }
+  .small { font-size: .88rem; }
 
-  .header-link:hover { background: var(--surface); color: var(--ink); }
-
-  /* ---------- page heading ---------- */
-  .page-hero { padding: 52px 0 4px; }
-
-  .eyebrow {
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--muted);
+  /* ---------- venue ---------- */
+  .cover {
+    position: relative; height: 176px; border-radius: var(--r-md); overflow: hidden;
+    background: linear-gradient(135deg, #2f78ff 0%, #6da2ff 55%, #a9c6ff 100%);
   }
-
-  .page-title {
-    margin-top: 8px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2.2rem, 6vw, 3rem);
-    line-height: 1.12;
-    letter-spacing: -.02em;
-    color: var(--ink);
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .cover-dots { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 5px; }
+  .cover-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.55); }
+  .cover-dots i.on { background: #fff; width: 16px; }
+  .venue-head { display: flex; gap: 14px; align-items: flex-end; margin: -40px 14px 0; position: relative; }
+  .avatar {
+    flex: none; width: 76px; height: 76px; border-radius: 22px; background: var(--paper);
+    border: 4px solid var(--paper); box-shadow: var(--sh-2); overflow: hidden;
+    display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.7rem; color: var(--blue);
   }
-
-  .page-lead {
-    max-width: 40em;
-    margin-top: 14px;
-    font-size: 1.1rem;
-    line-height: 1.7;
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .venue-name { font-family: var(--display); font-weight: 700; font-size: clamp(1.45rem, 5.6vw, 1.8rem);
+    line-height: 1.15; color: var(--ink); letter-spacing: -.015em; margin: 12px 2px 0; text-wrap: balance; }
+  .venue-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 2px 0; color: var(--ink-3); font-size: .92rem; }
+  .venue-meta span, .venue-meta a { display: inline-flex; align-items: center; gap: 5px; }
+  .venue-meta a { color: var(--ink-3); text-decoration: none; }
+  .venue-meta a:hover { color: var(--blue-600); }
+  .venue-meta svg { width: 16px; height: 16px; flex: none; }
+  .star { color: #f5a524; }
+  .venue-actions { display: flex; gap: 8px; margin: 14px 2px 2px; }
+  .chip-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2); font-weight: 600; font-size: .88rem; text-decoration: none;
   }
+  .chip-btn:hover { border-color: var(--blue-100); background: var(--blue-050); }
+  .chip-btn svg { width: 16px; height: 16px; }
 
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
-    padding: 5px 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: .85rem;
-    font-weight: 500;
+  /* ---------- notices ---------- */
+  .notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-sm);
+    background: var(--blue-050); color: var(--ink-2); font-size: .92rem; margin-top: 14px; }
+  .notice svg { width: 20px; height: 20px; flex: none; color: var(--blue); margin-top: 1px; }
+  .notice.warn { background: var(--amber-soft); }
+  .notice.warn svg { color: var(--amber); }
+  .notice.err { background: var(--red-soft); }
+  .notice.err svg { color: var(--red); }
+
+  /* ---------- my bookings ---------- */
+  .section-title { font-family: var(--display); font-weight: 700; font-size: 1.12rem; color: var(--ink); letter-spacing: -.01em; }
+  .bk { padding: 16px 18px; border-top: 1px solid var(--line); }
+  .bk:first-of-type { border-top: 0; }
+  .bk-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .bk-when { font-weight: 700; color: var(--ink); }
+  .bk-what { color: var(--ink-3); font-size: .92rem; margin-top: 2px; }
+  .bk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .status::before { content: ''; width: 7px; height: 7px; border-radius: 99px; background: currentColor; }
+  .st-confirmed { background: var(--green-soft); color: var(--green); }
+  .st-pending { background: var(--amber-soft); color: var(--amber); }
+  .st-cancelled, .st-no_show { background: var(--red-soft); color: var(--red); }
+  .st-completed { background: var(--mist-2); color: var(--ink-3); }
+  .offer { margin-top: 12px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--blue-050); font-size: .92rem; }
+  .offer b { color: var(--ink); }
+
+  /* ---------- steps ---------- */
+  .step-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; width: 100%; text-align: left; }
+  .step-no {
+    flex: none; width: 30px; height: 30px; border-radius: 99px; display: grid; place-items: center;
+    background: var(--mist-2); color: var(--ink-3); font-weight: 800; font-size: .88rem;
+    transition: background-color .2s, color .2s;
   }
+  .step.active .step-no { background: var(--blue); color: #fff; box-shadow: var(--sh-blue); }
+  .step.done .step-no { background: var(--green-soft); color: var(--green); }
+  .step-title { flex: 1; min-width: 0; }
+  .step-title b { display: block; font-family: var(--display); font-size: 1.08rem; color: var(--ink); letter-spacing: -.01em; }
+  .step-title span { display: block; color: var(--ink-3); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .step-edit { color: var(--blue-600); font-weight: 700; font-size: .88rem; }
+  .step-body { padding: 0 18px 18px; }
+  .step:not(.active) .step-body { display: none; }
+  .step.locked .step-head { cursor: default; opacity: .55; }
 
-  /* ---------- buttons ---------- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 50px;
-    padding: 12px 20px;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    font: inherit;
-    font-size: .98rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color .15s, border-color .15s;
+  /* services */
+  .cats { display: flex; gap: 8px; overflow-x: auto; padding: 2px 18px 12px; margin: 0 -18px; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: none; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2);
+    background: var(--paper); font-weight: 600; font-size: .88rem; color: var(--ink-3); }
+  .cat.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 14px;
+    border: 1.5px solid var(--line); border-radius: var(--r-sm); margin-top: 10px; background: var(--paper);
+    transition: border-color .15s, background-color .15s, transform .2s var(--bounce); }
+  .svc:hover:not([disabled]) { border-color: var(--blue-100); }
+  .svc:active:not([disabled]) { transform: scale(.985); }
+  .svc.on { border-color: var(--blue); background: var(--blue-050); }
+  .svc[disabled] { cursor: not-allowed; opacity: .62; }
+  .svc-main { flex: 1; min-width: 0; }
+  .svc-name { display: block; font-weight: 700; color: var(--ink); }
+  .svc-sub { display: block; color: var(--muted); font-size: .86rem; margin-top: 1px; }
+  .svc-desc { color: var(--ink-3); font-size: .86rem; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .svc-price { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .tick { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--line-2); display: grid; place-items: center; transition: all .15s; }
+  .tick svg { width: 15px; height: 15px; color: #fff; opacity: 0; transform: scale(.6); transition: all .2s var(--bounce); }
+  .svc.on .tick { background: var(--blue); border-color: var(--blue); }
+  .svc.on .tick svg { opacity: 1; transform: none; }
+  .badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-size: .74rem; font-weight: 700; }
+
+  /* staff */
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+  .person { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px 12px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--line); background: var(--paper); text-align: center; transition: border-color .15s, background-color .15s, transform .2s var(--bounce); }
+  .person:hover { border-color: var(--blue-100); }
+  .person:active { transform: scale(.97); }
+  .person.on { border-color: var(--blue); background: var(--blue-050); }
+  .face { width: 58px; height: 58px; border-radius: 99px; overflow: hidden; display: grid; place-items: center;
+    background: var(--mist-2); color: var(--blue-700); font-weight: 800; font-size: 1.1rem; }
+  .face img { width: 100%; height: 100%; object-fit: cover; }
+  .face.any { background: var(--blue-100); color: var(--blue-700); }
+  .face.any svg { width: 26px; height: 26px; }
+  .person-name { font-weight: 700; color: var(--ink); font-size: .9rem; line-height: 1.25; }
+  .person-sub { color: var(--muted); font-size: .78rem; margin-top: -4px; }
+
+  /* time */
+  .month { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .month b { font-family: var(--display); font-size: 1.02rem; color: var(--ink); }
+  .arrows { display: flex; gap: 6px; }
+  .arrow { width: 34px; height: 34px; border-radius: 99px; border: 1px solid var(--line-2); display: grid; place-items: center; background: var(--paper); }
+  .arrow svg { width: 16px; height: 16px; }
+  .arrow[disabled] { opacity: .35; cursor: default; }
+  .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 8px; margin: 0 -18px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .days::-webkit-scrollbar { display: none; }
+  .day { flex: none; width: 58px; padding: 8px 0 7px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--paper);
+    display: flex; flex-direction: column; align-items: center; gap: 1px; scroll-snap-align: start; transition: all .15s; }
+  .day b { font-size: 1.22rem; color: var(--ink); line-height: 1.2; }
+  .day span { font-size: .74rem; color: var(--muted); font-weight: 600; }
+  .day.on { background: var(--ink); border-color: var(--ink); }
+  .day.on b, .day.on span { color: #fff; }
+  .day.none { opacity: .4; }
+  .day.none b { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 12px; }
+  .time { height: 46px; border-radius: 14px; background: var(--mist); border: 1.5px solid transparent; font-weight: 700; color: var(--ink);
+    font-variant-numeric: tabular-nums; transition: all .15s; }
+  .time:hover { border-color: var(--blue-100); }
+  .time.on { background: var(--blue); color: #fff; box-shadow: var(--sh-blue); }
+  .empty { padding: 22px 8px 8px; text-align: center; color: var(--muted); font-size: .94rem; }
+  .linkish { color: var(--blue-600); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .skel { height: 46px; border-radius: 14px; background: linear-gradient(90deg, var(--mist) 0%, var(--mist-2) 50%, var(--mist) 100%);
+    background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  /* summary + form */
+  .summary { border-radius: var(--r-sm); background: var(--mist); padding: 14px; }
+  .sum-row { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: .93rem; }
+  .sum-row + .sum-row { margin-top: 6px; }
+  .sum-row svg { width: 17px; height: 17px; flex: none; color: var(--ink-3); }
+  .lines { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-2); }
+  .line { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+  .line b { color: var(--ink); font-weight: 700; }
+  .line small { display: block; color: var(--muted); font-size: .8rem; }
+  .total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line-2); font-weight: 800; color: var(--ink); font-size: 1.05rem; }
+  .pay-note { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+  .me { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-sm); border: 1.5px solid var(--line); margin-top: 16px; }
+  .me .face { width: 42px; height: 42px; font-size: .95rem; }
+  .me-main { flex: 1; min-width: 0; }
+  .me-main b { display: block; color: var(--ink); }
+  .me-main span { color: var(--muted); font-size: .88rem; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-weight: 700; font-size: .84rem; color: var(--ink-2); }
+  .input { height: 50px; width: 100%; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--line-2); background: var(--paper);
+    font-size: 1rem; transition: border-color .15s, box-shadow .15s; }
+  textarea.input { height: 84px; padding: 12px 14px; resize: vertical; }
+  .input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37,110,255,.14); }
+  .field.bad .input, .field.bad .tel { border-color: var(--red); }
+  .err-text { color: var(--red); font-size: .8rem; font-weight: 600; }
+  .tel { display: flex; align-items: center; height: 50px; border-radius: 14px; border: 1.5px solid var(--line-2); background: var(--paper); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+  .tel:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37,110,255,.14); }
+  .tel span { padding: 0 10px 0 14px; color: var(--ink-3); font-weight: 700; border-right: 1px solid var(--line); height: 100%; display: grid; place-items: center; }
+  .tel input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; padding: 0 14px; font-size: 1rem; letter-spacing: .02em; background: transparent; }
+  .add-note { margin-top: 12px; color: var(--blue-600); font-weight: 700; font-size: .9rem; }
+  .check { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px; border-radius: var(--r-sm); background: var(--blue-050); cursor: pointer; }
+  .check input { position: absolute; opacity: 0; pointer-events: none; }
+  .box { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--line-2); background: var(--paper); display: grid; place-items: center; margin-top: 1px; transition: all .15s; }
+  .box svg { width: 15px; height: 15px; color: #fff; opacity: 0; transform: scale(.6); transition: all .2s var(--bounce); }
+  .check input:checked + .box { background: var(--blue); border-color: var(--blue); }
+  .check input:checked + .box svg { opacity: 1; transform: none; }
+  .check input:focus-visible + .box { outline: 3px solid rgba(37,110,255,.45); outline-offset: 2px; }
+  .check-text b { display: block; color: var(--ink); font-size: .95rem; }
+  .check-text span { display: block; color: var(--ink-3); font-size: .86rem; margin-top: 2px; }
+  .legal { margin-top: 12px; font-size: .8rem; color: var(--muted); text-align: center; }
+  .legal a { color: var(--ink-3); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 22px; border-radius: 16px;
+    font-weight: 800; font-size: 1rem; text-decoration: none; transition: transform .25s var(--bounce), background-color .15s, opacity .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn svg { width: 19px; height: 19px; }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: var(--sh-blue); }
+  .btn-primary:hover { background: var(--blue-600); }
+  .btn-primary[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+  .btn-ghost { background: var(--paper); color: var(--ink); border: 1.5px solid var(--line-2); }
+  .btn-ghost:hover { background: var(--blue-050); }
+  .btn-danger { background: var(--paper); color: var(--red); border: 1.5px solid #f2c4c8; }
+  .btn-sm { min-height: 40px; padding: 0 14px; border-radius: 12px; font-size: .88rem; font-weight: 700; }
+  .btn-block { width: 100%; }
+  .spinner { width: 18px; height: 18px; border-radius: 99px; border: 2.5px solid rgba(255,255,255,.45); border-top-color: #fff; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* sticky bar */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: rgba(255,255,255,.96);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden;
+    transition: transform .35s var(--ease), visibility 0s linear .35s; }
+  .bar.show { transform: none; visibility: visible; transition: transform .35s var(--ease); }
+  .bar-inner { max-width: 588px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .bar-sum { flex: 1; min-width: 0; }
+  .bar-sum b { display: block; color: var(--ink); font-size: 1.05rem; }
+  .bar-sum span { color: var(--muted); font-size: .84rem; }
+
+  /* done */
+  .done-hero { text-align: center; padding: 26px 18px 8px; }
+  .done-mark { width: 74px; height: 74px; margin: 0 auto; border-radius: 99px; display: grid; place-items: center; background: var(--green-soft); color: var(--green);
+    animation: pop .6s var(--bounce) both; }
+  .done-mark.wait { background: var(--amber-soft); color: var(--amber); }
+  .done-mark.off { background: var(--red-soft); color: var(--red); }
+  .done-mark svg { width: 36px; height: 36px; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+  .done-hero h1 { font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 1.6rem; letter-spacing: -.015em; margin-top: 14px; }
+  .done-hero p { color: var(--ink-3); margin-top: 6px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .app-cta { margin-top: 14px; padding: 18px; border-radius: var(--r-md); background: linear-gradient(140deg, var(--ink) 0%, #1b3a8a 100%); color: #fff; }
+  .app-cta h2 { font-family: var(--display); font-size: 1.15rem; letter-spacing: -.01em; }
+  .app-cta p { color: rgba(255,255,255,.78); font-size: .9rem; margin-top: 4px; }
+  .app-cta .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .store { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; font-size: .88rem; text-decoration: none; }
+  .store svg { width: 18px; height: 18px; }
+
+  /* toast */
+  .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 40; transform: translate(-50%, 20px); opacity: 0;
+    max-width: calc(100% - 32px); padding: 12px 16px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 600; font-size: .92rem;
+    box-shadow: var(--sh-2); transition: all .3s var(--ease); pointer-events: none; text-align: center; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  /* page states */
+  .state { text-align: center; padding: 60px 20px 20px; }
+  .state .logo { width: 72px; height: 72px; margin: 0 auto; border-radius: 20px; box-shadow: 0 10px 28px -14px rgba(37,110,255,.5); }
+  .state h1 { margin-top: 24px; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 6vw, 1.9rem); color: var(--ink); text-wrap: balance; }
+  .state p { margin: 12px auto 0; max-width: 26em; color: var(--ink-3); }
+  .state .actions { display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin: 26px auto 0; }
+
+  footer { border-top: 1px solid var(--line); background: var(--paper); }
+  .foot { max-width: 620px; margin: 0 auto; padding: 22px 16px 28px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: .86rem; color: var(--muted); }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .foot a { color: var(--ink-3); text-decoration: none; font-weight: 600; }
+  .foot a:hover { color: var(--ink); text-decoration: underline; }
+  .langs { display: flex; gap: 4px; }
+  .langs button { padding: 4px 8px; border-radius: 8px; font-weight: 700; color: var(--muted); font-size: .8rem; }
+  .langs button.on { background: var(--mist-2); color: var(--ink); }
+
+  @media (min-width: 640px) {
+    main { padding-top: 24px; }
+    .cover { height: 220px; }
   }
-
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn-wa { background: var(--wa); color: #fff; }
-  .btn-wa:hover { background: var(--wa-hover); }
-  .btn-outline { background: #fff; color: var(--ink); border-color: var(--line-strong); }
-  .btn-outline:hover { border-color: var(--muted); }
-
-  /* ---------- footer ---------- */
-  .site-footer { margin-top: 80px; border-top: 1px solid var(--line); }
-
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
-    padding-top: 26px;
-    padding-bottom: 34px;
-    font-size: .9rem;
-    color: var(--muted);
-  }
-
-  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-  .footer-links a { color: var(--text); font-weight: 500; text-decoration: none; }
-  .footer-links a:hover { color: var(--ink); text-decoration: underline; }
-  .footer-links a[aria-current="page"] { color: var(--ink); font-weight: 700; }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
-
-  .link {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 56px 20px 40px;
-    text-align: center;
-  }
-
-  .logo {
-    width: 72px;
-    height: 72px;
-    border-radius: 20px;
-    box-shadow: 0 10px 28px -14px rgba(37, 110, 255, .5);
-  }
-
-  .link h1 {
-    margin-top: 28px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.7rem, 6.5vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: -.01em;
-    color: var(--ink);
-    text-wrap: balance;
-  }
-
-  .lead {
-    max-width: 26em;
-    margin-top: 14px;
-    font-size: 1.05rem;
-    line-height: 1.65;
-    text-wrap: balance;
-  }
-
-  .actions {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-    max-width: 340px;
-    margin-top: 32px;
-  }
-
-  .btn { width: 100%; }
-  .btn-primary { background: var(--link); color: #fff; }
-  .btn-primary:hover { background: #154bc0; }
-
-  .note {
-    max-width: 26em;
-    margin-top: 22px;
-    font-size: .92rem;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .note.warn {
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--text);
-  }
-
-  .site-footer { margin-top: 0; }
-  .footer-inner { flex-direction: column; justify-content: center; text-align: center; gap: 10px; }
-  .footer-links { justify-content: center; }
 </style>
 </head>
 <body>
-  <main class="link">
-    <img class="logo" src="data:image/png;base64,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" alt="Tofun" width="72" height="72">
-
-    <h1 id="title">Bu link Tofun tətbiqində açılır</h1>
-    <p class="lead" id="lead">Tətbiqdə boş vaxtı seçib bir neçə toxunuşla rezervasiya edə bilərsiniz.</p>
-
-    <div class="actions" id="actions">
-      <a class="btn btn-primary" id="open" href="/" hidden>Tətbiqdə aç</a>
-      <a class="btn btn-outline" id="appstore" href="/" hidden>App Store</a>
-      <a class="btn btn-outline" id="play" href="/" hidden>Google Play</a>
-      <a class="btn btn-outline" id="home" href="/" hidden>Ana səhifə</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Tofun"><img id="brandLogo" src="data:image/png;base64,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" alt="" width="32" height="32">Tofun</a>
+      <a class="open-app" id="openApp" href="/" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        <span id="openAppText">Tətbiqdə aç</span>
+      </a>
     </div>
+  </header>
 
-    <p class="note warn" id="missing-app" hidden></p>
-    <p class="note" id="note"></p>
+  <main id="main" aria-live="polite">
+    <div class="state" id="loading">
+      <img class="logo" src="data:image/png;base64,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" alt="" width="72" height="72">
+      <p id="loadingText">Yüklənir…</p>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav class="footer-links" aria-label="Pages">
-        <a href="/support/" id="f-support">Dəstək</a>
-        <a href="/privacy.html" id="f-privacy">Məxfilik siyasəti</a>
-        <a href="/terms.html" id="f-terms">İstifadə şərtləri</a>
+  <div class="bar" id="bar" aria-hidden="true">
+    <div class="bar-inner">
+      <div class="bar-sum"><b id="barTotal"></b><span id="barMeta"></span></div>
+      <button class="btn btn-primary" id="barBtn" type="button"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer>
+    <div class="foot">
+      <nav aria-label="Pages">
+        <a href="/support/" id="fSupport">Dəstək</a>
+        <a href="/privacy.html" id="fPrivacy">Məxfilik siyasəti</a>
+        <a href="/terms.html" id="fTerms">İstifadə şərtləri</a>
       </nav>
-      <span>© <span class="year">2026</span> Tofun</span>
+      <div class="langs" id="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="az">AZ</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+      <span>© <span id="year">2026</span> Tofun</span>
     </div>
   </footer>
 
 <script>
-  (function () {
-    // MAĞAZA LİNKLƏRİ ADMİN PANELİNDƏDİR ("Store Links"), burada deyil:
-    // müştəri API-si açıq `GET /app-links` ilə verir. Boş link düyməni SAYTA
-    // aparır — tətbiq mağazaya çıxanda saytı yenidən yerləşdirmək lazım deyil.
-    var APP_LINKS = 'https://api.tofun.app/api/v1/app-links';
-    var SITE = 'https://tofun.app/';
-    // GOOGLE PLAY-DƏKİ PAKET ADI — `com.tofun.tofun` (schedy/android/app/
-    // build.gradle → applicationId). iOS bundle id isə `app.tofun.client`-dir;
-    // ikisini qarışdırmaq Android-də "Tətbiqdə aç"-ı sındırır: Chrome belə
-    // paket tapmır və səhifəni `?app=0` ilə yenidən açır.
-    var ANDROID_PACKAGE = 'com.tofun.tofun';
-    var IOS_SCHEME = 'schedy';
+(function () {
+  'use strict';
 
-    var T = {
-      az: {
-        v: 'Bu məkanın səhifəsi Tofun tətbiqində açılır',
-        s: 'Bu ustanın səhifəsi Tofun tətbiqində açılır',
-        x: 'Bu xidmət Tofun tətbiqində açılır',
-        lead: 'Tətbiqdə boş vaxtı seçib bir neçə toxunuşla rezervasiya edə bilərsiniz.',
-        open: 'Tətbiqdə aç',
-        appstore: 'App Store-dan yüklə',
-        play: 'Google Play-dən yüklə',
-        desktop: 'Bu linki telefonunuzda açın — Tofun tətbiqi orada işləyir.',
-        noApp: 'Tətbiq açılmadı? Deməli telefonunuzda hələ quraşdırılmayıb.',
-        soon: 'Tofun tezliklə App Store və Google Play-də olacaq.',
-        missing: 'Səhifə tapılmadı',
-        missingLead: 'Bu ünvanda heç nə yoxdur. Linki yoxlayın və ya ana səhifəyə keçin.',
-        home: 'Ana səhifə',
-        support: 'Dəstək', privacy: 'Məxfilik siyasəti', terms: 'İstifadə şərtləri'
+  // ── QURULUŞ ─────────────────────────────────────────────────────────────
+  // Rezervasiya ucları müştəri API-sindədir: schedy_client/docs/api-web-booking.md.
+  var API = 'https://api.tofun.app/api/v1';
+  var SITE = 'https://tofun.app/';
+  // GOOGLE PLAY-DƏKİ PAKET ADI — `com.tofun.tofun` (schedy/android/app/build.gradle).
+  // iOS bundle id isə `app.tofun.client`-dir; qarışdırmaq Android-də "Tətbiqdə aç"-ı
+  // sındırır: Chrome belə paket tapmır və səhifəni `?app=0` ilə yenidən açır.
+  var ANDROID_PACKAGE = 'com.tofun.tofun';
+  var IOS_SCHEME = 'schedy';
+  var KEY = { bookings: 'tofun.web.v1.bookings', profile: 'tofun.web.v1.profile', lang: 'tofun.web.v1.lang', autoopen: 'tofun.web.v1.autoopen' };
+
+  var T = {
+    az: {
+      loading: 'Yüklənir…',
+      notFound: 'Səhifə tapılmadı', notFoundLead: 'Bu link artıq işləmir. Linki yoxlayın və ya ana səhifəyə keçin.', home: 'Ana səhifə',
+      netError: 'Bağlantı alınmadı', netErrorLead: 'İnternet bağlantınızı yoxlayıb yenidən cəhd edin.', retry: 'Yenidən cəhd et',
+      openApp: 'Tətbiqdə aç', getApp: 'Tətbiqi yüklə',
+      appMissing: 'Tətbiq bu telefonda yoxdur — rezervasiyanı burada edə bilərsiniz.',
+      appDidntOpen: 'Tətbiq açılmadı? Yükləyin və ya burada davam edin.',
+      reviews: 'rəy', call: 'Zəng et', directions: 'Yol tarifi',
+      locked: 'Bu məkan hazırda onlayn rezervasiya qəbul etmir', lockedLead: 'Vaxt üçün salona zəng edin.',
+      noServices: 'Bu məkanın xidmətləri yalnız ToFun tətbiqində rezerv edilir',
+      steps: ['Xidmət seçin', 'Mütəxəssis', 'Tarix və vaxt', 'Təsdiq'],
+      all: 'Hamısı', appOnly: 'Yalnız tətbiqdə', any: 'Fərq etməz', anySub: 'İlk boş mütəxəssis',
+      selected: function (n) { return n + ' xidmət seçilib'; },
+      noTimesDay: 'Bu gün boş vaxt yoxdur.', noTimes: 'Yaxın 90 gündə boş vaxt yoxdur. Salona zəng edin.', nextFree: 'Ən yaxın boş günə keç',
+      continue: 'Davam et', change: 'Dəyiş',
+      firstName: 'Ad', lastName: 'Soyad', phone: 'Mobil nömrə', note: 'Qeyd', addNote: '+ Qeyd əlavə et', notePh: 'Salona demək istədiyiniz…',
+      register: 'ToFun-da avtomatik qeydiyyatdan keçin',
+      registerSub: 'Növbəti dəfə bu cihazda nə kod (OTP), nə də məlumat istənəcək. Tətbiqə bu nömrə ilə daxil olanda rezervasiyalarınız orada olacaq.',
+      legal: 'Rezervasiya etməklə {terms} və {privacy} ilə razılaşırsınız.', terms: 'İstifadə şərtləri', privacy: 'Məxfilik siyasəti',
+      confirm: 'Rezervasiyanı təsdiqlə', sending: 'Göndərilir…', total: 'Cəmi', payAtVenue: 'Ödəniş salonda edilir.',
+      errFirst: 'Adınızı yazın', errLast: 'Soyadınızı yazın', errPhone: 'Nömrəni yoxlayın, məsələn: 50 123 45 67',
+      doneTitle: 'Rezervasiya qəbul edildi', donePending: 'Rezervasiya göndərildi',
+      doneLead: 'Sizi {date}, saat {time}-da gözləyirik.', donePendingLead: 'Salon təsdiqləyəndə statusu bu səhifədə görəcəksiniz.',
+      addCal: 'Təqvimə əlavə et', cancel: 'Ləğv et', cancelSure: 'Bəli, ləğv et', keep: 'Xeyr',
+      cancelled: 'Rezervasiya ləğv edildi.', newBooking: 'Yeni rezervasiya',
+      status: { pending: 'Təsdiq gözləyir', confirmed: 'Təsdiqlənib', completed: 'Tamamlanıb', no_show: 'Gəlmədi', cancelled: 'Ləğv edilib' },
+      cancelledBusiness: 'Salon ləğv edib',
+      offer: 'Salon başqa vaxt təklif edir: {when}', accept: 'Qəbul et', decline: 'Rədd et', offerClosed: 'Təklifin vaxtı bitib.',
+      accepted: 'Yeni vaxt təsdiqləndi.', declined: 'Rezervasiya ləğv edildi.',
+      myBookings: 'Bu məkandakı rezervasiyalarınız',
+      ctaTitle: 'Rezervasiyalarınız ToFun tətbiqində',
+      ctaText: 'Tətbiqə {phone} nömrəsi ilə daxil olun — bu rezervasiya orada olacaq. Xatırlatma, ləğv, yeni vaxt — hamısı bir yerdə.',
+      ctaTextNoPhone: 'Rezervasiyalarınızı tətbiqdə izləyin: xatırlatma, ləğv, yeni vaxt — hamısı bir yerdə.',
+      err: {
+        SLOT_TAKEN: 'Bu vaxt indicə tutuldu. Başqa vaxt seçin.',
+        TOO_MANY_BOOKINGS: 'Bu nömrə ilə çoxlu aktiv rezervasiya var. Onları tətbiqdə idarə edin və ya salona zəng edin.',
+        APP_REQUIRED: 'Bu xidmətlər üçün salon kart tələb edir — ToFun tətbiqində rezerv edin.',
+        BOOKING_NOT_ALLOWED: 'Bu rezervasiyanı onlayn etmək olmur. Salona zəng edin.',
+        VENUE_NOT_AVAILABLE: 'Bu məkan hazırda onlayn rezervasiya qəbul etmir.',
+        THROTTLED: 'Çox cəhd oldu. Bir az sonra yenidən yoxlayın.',
+        NETWORK: 'Bağlantı alınmadı. Yenidən cəhd edin.',
+        BOOKING_NOT_FOUND: 'Bu rezervasiya artıq dəyişdirilə bilmir.',
+        RESCHEDULE_REQUEST_EXPIRED: 'Təklifin vaxtı bitib.',
+        RESCHEDULE_REQUEST_CLOSED: 'Bu təklif artıq açıq deyil.',
+        generic: 'Xəta baş verdi. Yenidən cəhd edin.'
       },
-      en: {
-        v: "This venue's page opens in the Tofun app",
-        s: "This specialist's page opens in the Tofun app",
-        x: 'This service opens in the Tofun app',
-        lead: 'Pick a free time in the app and book in a few taps.',
-        open: 'Open in the app',
-        appstore: 'Download on the App Store',
-        play: 'Get it on Google Play',
-        desktop: "Open this link on your phone — that's where the Tofun app works.",
-        noApp: "The app didn't open? It isn't installed on your phone yet.",
-        soon: 'Tofun is coming soon to the App Store and Google Play.',
-        missing: 'Page not found',
-        missingLead: "There's nothing at this address. Check the link or go to the home page.",
-        home: 'Home page',
-        support: 'Support', privacy: 'Privacy Policy', terms: 'Terms of Use'
+      wd: ['Bazar', 'B.e.', 'Ç.a.', 'Çərş.', 'C.a.', 'Cümə', 'Şənbə'],
+      wdLong: ['Bazar', 'Bazar ertəsi', 'Çərşənbə axşamı', 'Çərşənbə', 'Cümə axşamı', 'Cümə', 'Şənbə'],
+      months: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'],
+      monthsOf: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'],
+      min: 'dəq', hour: 'saat', from: function (x) { return x + '-dan'; },
+      support: 'Dəstək'
+    },
+    en: {
+      loading: 'Loading…',
+      notFound: 'Page not found', notFoundLead: 'This link no longer works. Check it or go to the home page.', home: 'Home page',
+      netError: 'Could not connect', netErrorLead: 'Check your internet connection and try again.', retry: 'Try again',
+      openApp: 'Open in app', getApp: 'Get the app',
+      appMissing: "The app isn't on this phone — you can book right here.",
+      appDidntOpen: "App didn't open? Get it, or carry on here.",
+      reviews: 'reviews', call: 'Call', directions: 'Directions',
+      locked: "This venue isn't taking online bookings right now", lockedLead: 'Call the venue for a time.',
+      noServices: "This venue's services are booked in the Tofun app only",
+      steps: ['Choose services', 'Specialist', 'Date & time', 'Confirm'],
+      all: 'All', appOnly: 'App only', any: 'Any', anySub: 'First one free',
+      selected: function (n) { return n === 1 ? '1 service selected' : n + ' services selected'; },
+      noTimesDay: 'No free times on this day.', noTimes: 'No free times in the next 90 days. Call the venue.', nextFree: 'Go to the nearest free day',
+      continue: 'Continue', change: 'Change',
+      firstName: 'First name', lastName: 'Last name', phone: 'Mobile number', note: 'Note', addNote: '+ Add a note', notePh: 'Anything the venue should know…',
+      register: 'Sign me up to Tofun automatically',
+      registerSub: "Next time on this device you won't be asked for a code (OTP) or your details. Sign in to the app with this number and your bookings are there.",
+      legal: 'By booking you agree to the {terms} and the {privacy}.', terms: 'Terms of Use', privacy: 'Privacy Policy',
+      confirm: 'Confirm booking', sending: 'Sending…', total: 'Total', payAtVenue: 'You pay at the venue.',
+      errFirst: 'Enter your first name', errLast: 'Enter your last name', errPhone: 'Check the number, e.g. 50 123 45 67',
+      doneTitle: 'Booking confirmed', donePending: 'Booking sent',
+      doneLead: 'See you on {date} at {time}.', donePendingLead: "You'll see the status here once the venue confirms.",
+      addCal: 'Add to calendar', cancel: 'Cancel booking', cancelSure: 'Yes, cancel', keep: 'No',
+      cancelled: 'Booking cancelled.', newBooking: 'New booking',
+      status: { pending: 'Awaiting confirmation', confirmed: 'Confirmed', completed: 'Completed', no_show: 'No-show', cancelled: 'Cancelled' },
+      cancelledBusiness: 'Cancelled by the venue',
+      offer: 'The venue suggests another time: {when}', accept: 'Accept', decline: 'Decline', offerClosed: 'This suggestion has expired.',
+      accepted: 'The new time is booked.', declined: 'Booking cancelled.',
+      myBookings: 'Your bookings here',
+      ctaTitle: 'Your bookings, in the Tofun app',
+      ctaText: 'Sign in to the app with {phone} — this booking is there. Reminders, cancelling, new times — all in one place.',
+      ctaTextNoPhone: 'Follow your bookings in the app: reminders, cancelling, new times — all in one place.',
+      err: {
+        SLOT_TAKEN: 'That time was just taken. Please pick another.',
+        TOO_MANY_BOOKINGS: 'This number has too many active bookings. Manage them in the app or call the venue.',
+        APP_REQUIRED: 'The venue asks for a card for these services — book them in the Tofun app.',
+        BOOKING_NOT_ALLOWED: "This booking can't be made online. Please call the venue.",
+        VENUE_NOT_AVAILABLE: "This venue isn't taking online bookings right now.",
+        THROTTLED: 'Too many attempts. Please try again in a little while.',
+        NETWORK: 'Could not connect. Please try again.',
+        BOOKING_NOT_FOUND: 'This booking can no longer be changed.',
+        RESCHEDULE_REQUEST_EXPIRED: 'This suggestion has expired.',
+        RESCHEDULE_REQUEST_CLOSED: 'This suggestion is no longer open.',
+        generic: 'Something went wrong. Please try again.'
       },
-      ru: {
-        v: 'Страница этого заведения открывается в приложении Tofun',
-        s: 'Страница этого мастера открывается в приложении Tofun',
-        x: 'Эта услуга открывается в приложении Tofun',
-        lead: 'Выберите свободное время в приложении и запишитесь в пару касаний.',
-        open: 'Открыть в приложении',
-        appstore: 'Загрузить в App Store',
-        play: 'Доступно в Google Play',
-        desktop: 'Откройте эту ссылку на телефоне — приложение Tofun работает там.',
-        noApp: 'Приложение не открылось? Значит, оно ещё не установлено.',
-        soon: 'Скоро Tofun появится в App Store и Google Play.',
-        missing: 'Страница не найдена',
-        missingLead: 'По этому адресу ничего нет. Проверьте ссылку или перейдите на главную.',
-        home: 'Главная',
-        support: 'Поддержка', privacy: 'Политика конфиденциальности', terms: 'Условия использования'
-      }
-    };
-
-    var n = ((navigator.languages && navigator.languages[0]) || navigator.language || 'az').slice(0, 2).toLowerCase();
-    var lang = n === 'ru' ? 'ru' : (n === 'az' || n === 'tr') ? 'az' : n === 'en' ? 'en' : 'az';
-    var t = T[lang];
-    document.documentElement.lang = lang;
-
-    function $(id) { return document.getElementById(id); }
-    function show(id, text, href) {
-      var el = $(id);
-      if (text !== undefined) el.textContent = text;
-      if (href !== undefined) el.href = href;
-      el.hidden = false;
+      wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      wdLong: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      monthsOf: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      min: 'min', hour: 'h', from: function (x) { return 'from ' + x; },
+      support: 'Support'
+    },
+    ru: {
+      loading: 'Загрузка…',
+      notFound: 'Страница не найдена', notFoundLead: 'Эта ссылка больше не работает. Проверьте её или перейдите на главную.', home: 'Главная',
+      netError: 'Нет соединения', netErrorLead: 'Проверьте интернет и попробуйте снова.', retry: 'Повторить',
+      openApp: 'Открыть в приложении', getApp: 'Скачать приложение',
+      appMissing: 'Приложения нет на этом телефоне — записаться можно здесь.',
+      appDidntOpen: 'Приложение не открылось? Скачайте его или продолжите здесь.',
+      reviews: 'отзывов', call: 'Позвонить', directions: 'Маршрут',
+      locked: 'Это заведение сейчас не принимает онлайн-записи', lockedLead: 'Позвоните в заведение.',
+      noServices: 'Услуги этого заведения доступны только в приложении Tofun',
+      steps: ['Выберите услуги', 'Мастер', 'Дата и время', 'Подтверждение'],
+      all: 'Все', appOnly: 'Только в приложении', any: 'Любой', anySub: 'Первый свободный',
+      selected: function (n) { return 'Выбрано услуг: ' + n; },
+      noTimesDay: 'В этот день нет свободного времени.', noTimes: 'В ближайшие 90 дней нет свободного времени. Позвоните в заведение.', nextFree: 'К ближайшему свободному дню',
+      continue: 'Продолжить', change: 'Изменить',
+      firstName: 'Имя', lastName: 'Фамилия', phone: 'Мобильный номер', note: 'Комментарий', addNote: '+ Добавить комментарий', notePh: 'Что стоит знать мастеру…',
+      register: 'Зарегистрировать меня в Tofun автоматически',
+      registerSub: 'В следующий раз на этом устройстве не спросим ни код (OTP), ни данные. Войдите в приложение с этим номером — записи будут там.',
+      legal: 'Записываясь, вы соглашаетесь с {terms} и {privacy}.', terms: 'Условиями использования', privacy: 'Политикой конфиденциальности',
+      confirm: 'Подтвердить запись', sending: 'Отправка…', total: 'Итого', payAtVenue: 'Оплата в заведении.',
+      errFirst: 'Введите имя', errLast: 'Введите фамилию', errPhone: 'Проверьте номер, например: 50 123 45 67',
+      doneTitle: 'Запись подтверждена', donePending: 'Запись отправлена',
+      doneLead: 'Ждём вас {date} в {time}.', donePendingLead: 'Статус появится здесь, когда заведение подтвердит запись.',
+      addCal: 'Добавить в календарь', cancel: 'Отменить запись', cancelSure: 'Да, отменить', keep: 'Нет',
+      cancelled: 'Запись отменена.', newBooking: 'Новая запись',
+      status: { pending: 'Ожидает подтверждения', confirmed: 'Подтверждена', completed: 'Завершена', no_show: 'Неявка', cancelled: 'Отменена' },
+      cancelledBusiness: 'Отменена заведением',
+      offer: 'Заведение предлагает другое время: {when}', accept: 'Принять', decline: 'Отклонить', offerClosed: 'Срок предложения истёк.',
+      accepted: 'Новое время подтверждено.', declined: 'Запись отменена.',
+      myBookings: 'Ваши записи здесь',
+      ctaTitle: 'Ваши записи — в приложении Tofun',
+      ctaText: 'Войдите в приложение с номером {phone} — эта запись будет там. Напоминания, отмена, перенос — всё в одном месте.',
+      ctaTextNoPhone: 'Следите за записями в приложении: напоминания, отмена, перенос — всё в одном месте.',
+      err: {
+        SLOT_TAKEN: 'Это время только что заняли. Выберите другое.',
+        TOO_MANY_BOOKINGS: 'У этого номера слишком много активных записей. Управляйте ими в приложении или позвоните в заведение.',
+        APP_REQUIRED: 'Для этих услуг заведение требует карту — запишитесь в приложении Tofun.',
+        BOOKING_NOT_ALLOWED: 'Эту запись нельзя сделать онлайн. Позвоните в заведение.',
+        VENUE_NOT_AVAILABLE: 'Это заведение сейчас не принимает онлайн-записи.',
+        THROTTLED: 'Слишком много попыток. Попробуйте чуть позже.',
+        NETWORK: 'Нет соединения. Попробуйте снова.',
+        BOOKING_NOT_FOUND: 'Эту запись уже нельзя изменить.',
+        RESCHEDULE_REQUEST_EXPIRED: 'Срок предложения истёк.',
+        RESCHEDULE_REQUEST_CLOSED: 'Это предложение уже закрыто.',
+        generic: 'Что-то пошло не так. Попробуйте снова.'
+      },
+      wd: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+      wdLong: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+      months: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+      monthsOf: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+      min: 'мин', hour: 'ч', from: function (x) { return 'от ' + x; },
+      support: 'Поддержка'
     }
+  };
 
-    $('f-support').textContent = t.support;
-    $('f-privacy').textContent = t.privacy;
-    $('f-terms').textContent = t.terms;
-    document.querySelectorAll('.year').forEach(function (y) { y.textContent = new Date().getFullYear(); });
+  var ICON = {
+    star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    hourglass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg>',
+    cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.4-.8 2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17c0 .5.2.9.6 1.2L14 12zM15.4 13.4l2.3 2.3-11 6.3zM18.9 15.1l2.8-1.6a1.6 1.6 0 0 0 0-2.9l-2.8-1.6-2.6 2.6zM6.7 2 17.7 8.3l-2.3 2.3z"/></svg>'
+  };
 
-    // /v/12 · /s/42 · /x/7 — biznes tətbiqinin paylaşdığı linklər.
-    var m = location.pathname.match(/^\/(v|s|x)\/(\d+)\/?$/);
-
-    if (!m) {
-      document.title = t.missing + ' — Tofun';
-      $('title').textContent = t.missing;
-      $('lead').textContent = t.missingLead;
-      show('home', t.home);
-      $('note').hidden = true;
-      return;
-    }
-
-    var path = m[1] + '/' + m[2];
-    document.title = 'Tofun';
-    $('title').textContent = t[m[1]];
-    $('lead').textContent = t.lead;
-
-    var ua = navigator.userAgent;
-    var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var isAndroid = /Android/i.test(ua);
-
-    if (isIOS) {
-      // Universal link burada işə düşmədisə (məs. tətbiqdaxili brauzer və ya
-      // "Safari-də aç" seçilib) — tətbiqin öz sxemi ilə açırıq.
-      show('open', t.open, IOS_SCHEME + '://' + path);
-    } else if (isAndroid) {
-      // Paketə ünvanlanmış intent: tətbiq varsa birbaşa açılır, yoxdursa
-      // Chrome bu səhifəyə `?app=0` ilə qayıdır.
-      var back = location.origin + '/' + path + '?app=0';
-      show('open', t.open, 'intent://tofun.app/' + path + '#Intent;scheme=https;package=' + ANDROID_PACKAGE +
-        ';S.browser_fallback_url=' + encodeURIComponent(back) + ';end');
-    }
-
-    // Mağaza düymələri: telefonda HƏMİŞƏ (link boşdursa sayta aparır),
-    // kompüterdə yalnız əsl mağaza linki varsa. Qeyd cavab gələnə qədər
-    // gizlidir — "tezliklə" yazıb bir an sonra silmək olmasın.
-    $('note').hidden = true;
-
-    function stores(links) {
-      var mine = (links && links.client) || {};
-      var ios = typeof mine.app_store === 'string' ? mine.app_store : '';
-      var android = typeof mine.google_play === 'string' ? mine.google_play : '';
-      var desktop = !isIOS && !isAndroid;
-
-      if (isIOS || (desktop && ios)) show('appstore', t.appstore, ios || SITE);
-      if (isAndroid || (desktop && android)) show('play', t.play, android || SITE);
-
-      if (desktop) {
-        show('note', t.desktop);
-      } else if (isIOS ? !ios : !android) {
-        show('note', t.soon);
-      }
-    }
-
-    fetch(APP_LINKS, { headers: { Accept: 'application/json' } })
-      .then(function (r) { return r.json(); })
-      .then(function (json) { stores(json && json.success ? json.data : null); })
-      .catch(function () { stores(null); });
-
-    function noApp() { show('missing-app', t.noApp); }
-
-    if (new URLSearchParams(location.search).get('app') === '0') noApp();
-
-    // iOS: sxem açılmasa səhifə görünən qalır — onda izah göstərilir.
-    $('open').addEventListener('click', function () {
-      var timer = setTimeout(function () { if (!document.hidden) noApp(); }, 1800);
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) clearTimeout(timer);
-      }, { once: true });
+  // ── KÖMƏKÇİLƏR ──────────────────────────────────────────────────────────
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
-  })();
+  }
+  function safeUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u : null; }
+  function fill(s, v) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); }
+  var store = {
+    get: function (k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  function session(k, v) {
+    try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; }
+    return null;
+  }
+
+  // Dil: əvvəl seçilən, sonra brauzer, sonra az.
+  var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'az').slice(0, 2).toLowerCase();
+  var lang = store.get(KEY.lang, null) || (nav === 'ru' ? 'ru' : nav === 'en' ? 'en' : 'az');
+  if (!T[lang]) lang = 'az';
+  var t = T[lang];
+
+  // Vaxtlar SALONUN divar saatıdır ("2026-12-11T09:00:00", offset yoxdur) —
+  // rəqəmlər olduğu kimi göstərilir, Date-ə saat qurşağı ilə çevrilmir.
+  function ymd(s) { var p = String(s).slice(0, 10).split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
+  function weekday(s) { var p = ymd(s); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+  function hm(s) { return String(s).slice(11, 16); }
+  function addDays(s, n) {
+    var p = ymd(s); var d = new Date(Date.UTC(p.y, p.m - 1, p.d + n));
+    return d.toISOString().slice(0, 10);
+  }
+  function plusMinutes(hhmm, mins) {
+    var p = hhmm.split(':'); var total = (+p[0]) * 60 + (+p[1]) + mins;
+    total = ((total % 1440) + 1440) % 1440;
+    return ('0' + Math.floor(total / 60)).slice(-2) + ':' + ('0' + (total % 60)).slice(-2);
+  }
+  function dateLong(s) {
+    var p = ymd(s); var wd = t.wdLong[weekday(s)];
+    if (lang === 'en') return wd + ', ' + p.d + ' ' + t.monthsOf[p.m - 1];
+    return wd + ', ' + p.d + ' ' + t.monthsOf[p.m - 1];
+  }
+  function duration(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60;
+    if (!h) return m + ' ' + t.min;
+    return h + ' ' + t.hour + (m ? ' ' + m + ' ' + t.min : '');
+  }
+  function money(v) {
+    var n = Math.round(Number(v || 0) * 100) / 100;
+    var s = n % 1 === 0 ? String(n) : n.toFixed(2);
+    if (lang !== 'en') s = s.replace('.', ',');
+    return s + ' ₼';
+  }
+  function digits(s) { return String(s || '').replace(/\D+/g, ''); }
+  // "+994501234567" | "0501234567" | "501234567" → "501234567" (və ya boş)
+  function localPhone(s) {
+    var d = digits(s);
+    if (d.indexOf('00994') === 0) d = d.slice(2);
+    if (d.length === 12 && d.indexOf('994') === 0) d = d.slice(3);
+    if (d.length === 10 && d[0] === '0') d = d.slice(1);
+    return d.slice(0, 9);
+  }
+  function validPhone(local) { return /^(10|40|50|51|55|60|70|77|99)\d{7}$/.test(local); }
+  function prettyPhone(local) {
+    var d = local; if (d.length !== 9) return d;
+    return d.slice(0, 2) + ' ' + d.slice(2, 5) + ' ' + d.slice(5, 7) + ' ' + d.slice(7);
+  }
+  function maskedPhone(local) { return '+994 ' + local.slice(0, 2) + ' *** ** ' + local.slice(7); }
+  function initials(name) {
+    var p = String(name || '').trim().split(/\s+/);
+    return ((p[0] || '').charAt(0) + (p[1] || '').charAt(0)).toUpperCase() || '·';
+  }
+
+  function api(method, path, body) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    var headers = { Accept: 'application/json' };
+    if (body) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, {
+      method: method, headers: headers, body: body ? JSON.stringify(body) : undefined,
+      signal: ctrl ? ctrl.signal : undefined, credentials: 'omit', cache: 'no-store'
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var j = null;
+        try { j = txt ? JSON.parse(txt) : null; } catch (e) { j = null; }
+        var code = (j && j.error && j.error.code) || null;
+        if (!code && r.status === 429) code = 'THROTTLED';
+        return {
+          status: r.status, ok: r.ok && !!j && j.success !== false, data: j && j.data,
+          code: code, message: j && ((j.error && j.error.message) || j.message),
+          details: (j && j.error && j.error.details) || {}, errors: (j && j.errors) || null
+        };
+      });
+    }).catch(function () {
+      return { status: 0, ok: false, code: 'NETWORK', details: {} };
+    }).then(function (res) { if (timer) clearTimeout(timer); return res; });
+  }
+  function errText(res) { return (res && t.err[res.code]) || t.err.generic; }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3600);
+  }
+
+  // ── TƏTBİQİ AÇMAQ ───────────────────────────────────────────────────────
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var params = new URLSearchParams(location.search);
+  var cameBack = params.get('app') === '0';
+
+  var m = location.pathname.match(/^\/(v|s|x)\/(\d+)\/?$/);
+  var link = m ? { kind: m[1], id: +m[2], path: m[1] + '/' + m[2] } : null;
+
+  function appHref() {
+    if (!link) return null;
+    if (isIOS) return IOS_SCHEME + '://' + link.path;
+    if (isAndroid) {
+      // Paketə ünvanlanmış intent: tətbiq varsa birbaşa açılır, yoxdursa Chrome bu
+      // səhifəyə `?app=0` ilə qayıdır — və rezervasiya burada davam edir.
+      var back = location.origin + '/' + link.path + '?app=0';
+      return 'intent://tofun.app/' + link.path + '#Intent;scheme=https;package=' + ANDROID_PACKAGE +
+        ';S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+    }
+    return null;
+  }
+
+  function setupOpenApp() {
+    var href = appHref(); var btn = $('openApp');
+    if (!href) return;
+    btn.href = href; $('openAppText').textContent = t.openApp; btn.hidden = false;
+    btn.onclick = function () {
+      // iOS: sxem açılmasa səhifə görünən qalır — onda izah və mağaza.
+      var timer = setTimeout(function () { if (!document.hidden) toast(t.appDidntOpen); }, 1800);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); }, { once: true });
+    };
+    // TƏTBİQ VARSA DƏRHAL AÇILSIN. Universal / app link-lər bunu əksər yerdə özü edir
+    // və bu səhifə heç yüklənmir. Yüklənibsə (Instagram-ın brauzeri, ünvan əllə yazılıb)
+    // Android-də bir dəfə intent sınanır: tətbiq yoxdursa Chrome `?app=0` ilə bura
+    // qaytarır. iOS-da sxemi özbaşına açmaq tətbiq olmayanda xəta pəncərəsi verir —
+    // orada Safari-nin "Aç" zolağı (apple-itunes-app) və bu düymə qalır.
+    if (isAndroid && !cameBack && !session(KEY.autoopen)) {
+      session(KEY.autoopen, '1');
+      setTimeout(function () { location.href = href; }, 60);
+    }
+  }
+
+  var LINKS = { ios: SITE, android: SITE, hasIos: false, hasAndroid: false };
+  function loadStoreLinks() {
+    return api('GET', '/app-links').then(function (res) {
+      var c = (res.ok && res.data && res.data.client) || {};
+      if (safeUrl(c.app_store)) { LINKS.ios = c.app_store; LINKS.hasIos = true; }
+      if (safeUrl(c.google_play)) { LINKS.android = c.google_play; LINKS.hasAndroid = true; }
+    });
+  }
+  function storeButtons() {
+    var out = '';
+    if (isIOS || (!isAndroid && LINKS.hasIos)) out += '<a class="store" href="' + esc(LINKS.ios) + '" rel="noopener">' + ICON.apple + 'App Store</a>';
+    if (isAndroid || (!isIOS && LINKS.hasAndroid)) out += '<a class="store" href="' + esc(LINKS.android) + '" rel="noopener">' + ICON.play + 'Google Play</a>';
+    var href = appHref();
+    if (href) out += '<a class="store" href="' + esc(href) + '">' + t.openApp + '</a>';
+    return out;
+  }
+
+  // ── VƏZİYYƏT ────────────────────────────────────────────────────────────
+  var S = {
+    venueId: null, preStaff: null, preService: null, data: null,
+    cat: null, selected: [], staff: null, avail: null, availKey: null, day: null, slot: null,
+    step: 1, editing: false, showNote: false, sending: false, done: null, form: {}, errors: {}, formError: null,
+    mine: []
+  };
+  var profile = store.get(KEY.profile, null);
+
+  function service(id) { for (var i = 0; i < S.data.services.length; i++) if (S.data.services[i].id === id) return S.data.services[i]; return null; }
+  function person(id) { for (var i = 0; i < S.data.staff.length; i++) if (S.data.staff[i].id === id) return S.data.staff[i]; return null; }
+  function minutes() { return S.selected.reduce(function (a, id) { var s = service(id); return a + (s ? s.duration : 0); }, 0); }
+  // Ustanın öz qiyməti varsa o, yoxdursa xidmətinki (BookingPrices ilə eyni qayda).
+  function priceOf(sid, staffId) {
+    var s = service(sid); var p = staffId ? person(staffId) : null;
+    var own = p && p.services ? p.services[sid] : null;
+    return own != null ? Number(own) : Number(s ? s.price : 0);
+  }
+  function assignedStaff() { return S.slot ? S.slot.staff_id : (typeof S.staff === 'number' ? S.staff : null); }
+  function total() { var st = assignedStaff(); return S.selected.reduce(function (a, id) { return a + priceOf(id, st); }, 0); }
+  // Seçilmiş xidmətlərin HAMISINI edən ustalar.
+  function eligibleStaff() {
+    return S.data.staff.filter(function (p) {
+      return S.selected.every(function (sid) { var s = service(sid); return s && s.staff_ids.indexOf(p.id) !== -1; });
+    });
+  }
+
+  // ── SƏHİFƏ VƏZİYYƏTLƏRİ ─────────────────────────────────────────────────
+  function stateView(title, lead, actions) {
+    $('main').innerHTML = '<div class="state"><img class="logo" src="' + $('brandLogo').src + '" alt="" width="72" height="72">' +
+      '<h1>' + esc(title) + '</h1>' + (lead ? '<p>' + esc(lead) + '</p>' : '') +
+      '<div class="actions">' + (actions || '') + '</div></div>';
+    hideBar();
+  }
+  function notFound() {
+    document.title = t.notFound + ' — Tofun';
+    stateView(t.notFound, t.notFoundLead, '<a class="btn btn-primary" href="/">' + esc(t.home) + '</a>');
+  }
+  function netError() {
+    stateView(t.netError, t.netErrorLead, '<button class="btn btn-primary" type="button" id="retry">' + esc(t.retry) + '</button>');
+    $('retry').onclick = start;
+  }
+
+  // ── YÜKLƏMƏ ─────────────────────────────────────────────────────────────
+  function start() {
+    $('main').innerHTML = '<div class="state"><img class="logo" src="' + $('brandLogo').src + '" alt="" width="72" height="72"><p>' + esc(t.loading) + '</p></div>';
+    if (!link) { notFound(); return; }
+
+    var resolve = link.kind === 'v'
+      ? Promise.resolve({ ok: true, data: { venue_id: link.id } })
+      : api('GET', '/link/resolve?type=' + (link.kind === 's' ? 'staff' : 'service') + '&id=' + link.id);
+
+    resolve.then(function (res) {
+      if (!res.ok) { if (res.status === 404) notFound(); else netError(); return null; }
+      S.venueId = res.data.venue_id;
+      S.preStaff = res.data.staff_id || null;
+      S.preService = res.data.service_id || null;
+      return api('GET', '/web/venue/' + S.venueId);
+    }).then(function (res) {
+      if (!res) return;
+      if (!res.ok) { if (res.status === 404) notFound(); else netError(); return; }
+      S.data = res.data;
+      document.title = S.data.venue.name + ' — Tofun';
+      prepare();
+      render();
+      refreshMine();
+    });
+  }
+
+  // Linkin işarə etdiyi xidmət / usta əvvəlcədən seçilir.
+  function prepare() {
+    S.selected = []; S.staff = null; S.slot = null; S.avail = null; S.step = 1;
+    var s = S.preService ? service(S.preService) : null;
+    if (s && !s.app_only) S.selected = [s.id];
+    if (S.preStaff && person(S.preStaff)) S.staff = S.preStaff;
+    if (S.selected.length) advanceFromServices();
+  }
+
+  // ── RENDER ──────────────────────────────────────────────────────────────
+  function render() {
+    if (S.done) { renderDone(); return; }
+    var d = S.data, v = d.venue;
+    var html = venueBlock(v);
+
+    if (cameBack) html += '<div class="notice">' + ICON.info + '<span>' + esc(t.appMissing) + '</span></div>';
+    html += '<div id="mine"></div>';
+
+    if (!d.bookable) {
+      var msg = d.reason === 'locked' ? t.locked : t.noServices;
+      html += '<div class="card pad"><div class="notice warn" style="margin:0">' + ICON.info + '<span><b>' + esc(msg) + '</b>' +
+        (d.reason === 'locked' && v.phone ? '<br>' + esc(t.lockedLead) : '') + '</span></div>' +
+        (d.reason !== 'locked' ? '<div class="app-cta" style="margin-top:14px"><div class="row" style="margin:0">' + storeButtons() + '</div></div>' : '') + '</div>';
+      $('main').innerHTML = html; renderMine(); hideBar(); return;
+    }
+
+    html += stepCard(1, servicesSummary(), servicesBody());
+    html += stepCard(2, staffSummary(), staffBody());
+    html += stepCard(3, timeSummary(), timeBody());
+    html += stepCard(4, '', confirmBody());
+    $('main').innerHTML = html;
+    renderMine();
+    bind();
+    updateBar();
+  }
+
+  function venueBlock(v) {
+    var cover = safeUrl(v.photo) || (v.photos || []).map(safeUrl).filter(Boolean)[0];
+    var logo = safeUrl(v.logo);
+    var maps = v.latitude != null && v.longitude != null
+      ? 'https://www.google.com/maps/search/?api=1&query=' + v.latitude + ',' + v.longitude
+      : (v.address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.name + ', ' + v.address) : null);
+    var h = '<div class="cover">' + (cover ? '<img src="' + esc(cover) + '" alt="">' : '') + '</div>';
+    h += '<div class="venue-head"><div class="avatar">' + (logo ? '<img src="' + esc(logo) + '" alt="">' : esc(initials(v.name))) + '</div></div>';
+    h += '<h1 class="venue-name">' + esc(v.name) + '</h1><div class="venue-meta">';
+    if (v.rating && v.rating.count > 0) {
+      h += '<span><span class="star">' + ICON.star + '</span><b style="color:var(--ink)">' + esc(String(v.rating.average).replace('.', lang === 'en' ? '.' : ',')) + '</b> (' + v.rating.count + ' ' + esc(t.reviews) + ')</span>';
+    }
+    if (v.address) h += '<span>' + ICON.pin + esc(v.address) + '</span>';
+    h += '</div><div class="venue-actions">';
+    if (v.phone) h += '<a class="chip-btn" href="tel:' + esc(v.phone) + '">' + ICON.phone + esc(t.call) + '</a>';
+    if (maps) h += '<a class="chip-btn" href="' + esc(maps) + '" target="_blank" rel="noopener">' + ICON.route + esc(t.directions) + '</a>';
+    h += '</div>';
+    return h;
+  }
+
+  function stepCard(n, summary, body) {
+    var active = S.step === n, done = S.step > n;
+    var cls = 'card step' + (active ? ' active' : '') + (done ? ' done' : '') + (!active && !done ? ' locked' : '');
+    var head = '<button class="step-head" type="button" data-step="' + n + '"' + (done ? '' : ' tabindex="-1"') + ' aria-expanded="' + active + '">' +
+      '<span class="step-no">' + (done ? ICON.check.replace('stroke-width="3.2"', 'stroke-width="3.6" width="15" height="15"') : n) + '</span>' +
+      '<span class="step-title"><b>' + esc(t.steps[n - 1]) + '</b>' + (done && summary ? '<span>' + esc(summary) + '</span>' : '') + '</span>' +
+      (done ? '<span class="step-edit">' + esc(t.change) + '</span>' : '') + '</button>';
+    return '<section class="' + cls + '" id="step' + n + '">' + head + '<div class="step-body">' + (active ? body : '') + '</div></section>';
+  }
+
+  // 1 — xidmətlər
+  function servicesSummary() {
+    if (!S.selected.length) return '';
+    var first = service(S.selected[0]);
+    return (first ? first.name : '') + (S.selected.length > 1 ? ' +' + (S.selected.length - 1) : '') + ' · ' + duration(minutes());
+  }
+  function servicesBody() {
+    var d = S.data; var cats = d.categories.filter(function (c) { return d.services.some(function (s) { return s.category_id === c.id; }); });
+    var h = '';
+    if (cats.length > 1) {
+      h += '<div class="cats" role="tablist"><button class="cat' + (S.cat === null ? ' on' : '') + '" type="button" data-cat="">' + esc(t.all) + '</button>';
+      cats.forEach(function (c) { h += '<button class="cat' + (S.cat === c.id ? ' on' : '') + '" type="button" data-cat="' + c.id + '">' + esc(c.name) + '</button>'; });
+      h += '</div>';
+    }
+    var staffFilter = S.preStaff && person(S.preStaff) ? S.preStaff : null;
+    d.services.forEach(function (s) {
+      if (S.cat !== null && s.category_id !== S.cat) return;
+      if (staffFilter && s.staff_ids.indexOf(staffFilter) === -1) return;
+      var on = S.selected.indexOf(s.id) !== -1;
+      var prices = s.staff_ids.map(function (pid) { return priceOf(s.id, pid); });
+      var low = Math.min.apply(null, prices), high = Math.max.apply(null, prices);
+      // Ustalar fərqli qiymət alırsa — "40 ₼-dan".
+      var price = staffFilter ? money(priceOf(s.id, staffFilter)) : (low !== high ? t.from(money(low)) : money(low));
+      h += '<button class="svc' + (on ? ' on' : '') + '" type="button" data-svc="' + s.id + '"' + (s.app_only ? ' disabled' : '') + ' aria-pressed="' + on + '">' +
+        '<span class="tick">' + ICON.check + '</span><span class="svc-main"><span class="svc-name">' + esc(s.name) + '</span>' +
+        '<span class="svc-sub">' + esc(duration(s.duration)) + '</span>' +
+        (s.description ? '<span class="svc-desc">' + esc(s.description) + '</span>' : '') +
+        (s.app_only ? '<span class="badge">' + esc(t.appOnly) + '</span>' : '') +
+        '</span><span class="svc-price">' + esc(price) + '</span></button>';
+    });
+    return h;
+  }
+
+  // 2 — usta
+  function staffSummary() {
+    if (S.staff === 'any') return t.any;
+    var p = typeof S.staff === 'number' ? person(S.staff) : null;
+    return p ? p.name : '';
+  }
+  function staffBody() {
+    var list = eligibleStaff();
+    var h = '<div class="people">';
+    if (list.length > 1) {
+      h += '<button class="person' + (S.staff === 'any' ? ' on' : '') + '" type="button" data-staff="any"><span class="face any">' + ICON.users + '</span>' +
+        '<span class="person-name">' + esc(t.any) + '</span><span class="person-sub">' + esc(t.anySub) + '</span></button>';
+    }
+    list.forEach(function (p) {
+      var photo = safeUrl(p.photo);
+      var sub = p.rating && p.rating.count > 0 ? '★ ' + String(p.rating.average).replace('.', lang === 'en' ? '.' : ',') : (p.title || '');
+      h += '<button class="person' + (S.staff === p.id ? ' on' : '') + '" type="button" data-staff="' + p.id + '"><span class="face">' +
+        (photo ? '<img src="' + esc(photo) + '" alt="">' : esc(initials(p.name))) + '</span><span class="person-name">' + esc(p.name) + '</span>' +
+        (sub ? '<span class="person-sub">' + esc(sub) + '</span>' : '') + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  // 3 — gün və saat
+  function timeSummary() {
+    if (!S.slot) return '';
+    return dateLong(S.slot.date) + ' · ' + S.slot.time;
+  }
+  function timeBody() {
+    var a = S.avail;
+    if (!a || a.loading) {
+      var sk = '<div class="times">'; for (var i = 0; i < 8; i++) sk += '<div class="skel"></div>'; return sk + '</div>';
+    }
+    if (a.error) {
+      return '<div class="notice err">' + ICON.info + '<span>' + esc(a.error) + ' <button class="linkish" type="button" data-retry-avail>' + esc(t.retry) + '</button></span></div>';
+    }
+    if (!a.days || !a.days.length) return '<div class="empty">' + esc(t.noTimes) + '</div>';
+    var first = a.days[0].date, p = ymd(S.day || first);
+    var h = '<div class="month"><b>' + esc(t.months[p.m - 1]) + ' ' + p.y + '</b><div class="arrows">' +
+      '<button class="arrow" type="button" data-page="prev" aria-label="‹"' + (first <= S.data.today ? ' disabled' : '') + '>' + ICON.left + '</button>' +
+      '<button class="arrow" type="button" data-page="next" aria-label="›"' + (a.next ? '' : ' disabled') + '>' + ICON.right + '</button></div></div>';
+    h += '<div class="days" id="days">';
+    a.days.forEach(function (day) {
+      var none = !day.times.length, on = day.date === S.day;
+      h += '<button class="day' + (on ? ' on' : '') + (none ? ' none' : '') + '" type="button" data-day="' + day.date + '"' + (none ? ' disabled' : '') + '>' +
+        '<b>' + ymd(day.date).d + '</b><span>' + esc(t.wd[weekday(day.date)]) + '</span></button>';
+    });
+    h += '</div>';
+    var today = null; a.days.forEach(function (day) { if (day.date === S.day) today = day; });
+    if (!a.days.some(function (day) { return day.times.length; })) {
+      h += '<div class="empty">' + (a.next ? esc(t.noTimesDay) : esc(t.noTimes)) + '</div>';
+    } else if (!today || !today.times.length) {
+      h += '<div class="empty">' + esc(t.noTimesDay) + '</div>';
+    } else {
+      h += '<div class="times">';
+      today.times.forEach(function (x) {
+        var on = S.slot && S.slot.slot_id === x.slot_id;
+        h += '<button class="time' + (on ? ' on' : '') + '" type="button" data-slot="' + x.slot_id + '" data-time="' + x.time + '" data-staff="' + x.staff_id + '">' + x.time + '</button>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+
+  // 4 — təsdiq
+  function confirmBody() {
+    if (!S.slot) return '';
+    var v = S.data.venue, st = person(S.slot.staff_id), mins = minutes();
+    var h = '<div class="summary">' +
+      '<div class="sum-row">' + ICON.cal + '<span>' + esc(dateLong(S.slot.date)) + '</span></div>' +
+      '<div class="sum-row">' + ICON.clock + '<span>' + esc(S.slot.time + ' – ' + plusMinutes(S.slot.time, mins) + ' (' + duration(mins) + ')') + '</span></div>' +
+      (st ? '<div class="sum-row">' + ICON.user + '<span>' + esc(st.name) + '</span></div>' : '') +
+      '<div class="lines">';
+    S.selected.forEach(function (id) {
+      var s = service(id);
+      h += '<div class="line"><span><b>' + esc(s.name) + '</b><small>' + esc(duration(s.duration)) + '</small></span><b>' + esc(money(priceOf(id, S.slot.staff_id))) + '</b></div>';
+    });
+    h += '</div><div class="total"><span>' + esc(t.total) + '</span><span>' + esc(money(total())) + '</span></div>' +
+      '<div class="pay-note">' + esc(t.payAtVenue) + (v.confirmation === 'manual' ? ' ' + esc(t.donePendingLead) : '') + '</div></div>';
+
+    var f = S.form, e = S.errors;
+    var remembered = profile && !S.editing;
+    if (remembered) {
+      h += '<div class="me"><span class="face">' + esc(initials(profile.first_name + ' ' + profile.last_name)) + '</span><span class="me-main"><b>' +
+        esc(profile.first_name + ' ' + profile.last_name) + '</b><span>' + esc(maskedPhone(profile.phone)) + '</span></span>' +
+        '<button class="linkish" type="button" data-edit-me>' + esc(t.change) + '</button></div>';
+    } else {
+      h += '<div class="fields">' +
+        field('first_name', t.firstName, '<input class="input" id="fFirst" name="first_name" autocomplete="given-name" maxlength="60" value="' + esc(f.first_name || '') + '">', e.first_name) +
+        field('last_name', t.lastName, '<input class="input" id="fLast" name="last_name" autocomplete="family-name" maxlength="60" value="' + esc(f.last_name || '') + '">', e.last_name) +
+        field('phone', t.phone, '<div class="tel"><span>+994</span><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="50 123 45 67" value="' + esc(f.phone ? prettyPhone(f.phone) : '') + '"></div>', e.phone, true) +
+        '</div>';
+    }
+    if (S.showNote || f.note) {
+      h += '<div class="fields"><div class="field full"><label for="fNote">' + esc(t.note) + '</label><textarea class="input" id="fNote" maxlength="300" placeholder="' + esc(t.notePh) + '">' + esc(f.note || '') + '</textarea></div></div>';
+    } else {
+      h += '<button class="add-note" type="button" data-add-note>' + esc(t.addNote) + '</button>';
+    }
+    var reg = f.register != null ? f.register : !!profile;
+    h += '<label class="check"><input type="checkbox" id="fRegister"' + (reg ? ' checked' : '') + '><span class="box">' + ICON.check + '</span>' +
+      '<span class="check-text"><b>' + esc(t.register) + '</b><span>' + esc(t.registerSub) + '</span></span></label>';
+    h += '<div class="hp" aria-hidden="true"><label>Website<input id="fWebsite" tabindex="-1" autocomplete="off"></label></div>';
+    if (S.formError) h += '<div class="notice err">' + ICON.info + '<span>' + esc(S.formError) + '</span></div>';
+    h += '<button class="btn btn-primary btn-block" style="margin-top:16px" type="button" id="submit"' + (S.sending ? ' disabled' : '') + '>' +
+      (S.sending ? '<span class="spinner"></span>' + esc(t.sending) : esc(t.confirm)) + '</button>';
+    h += '<p class="legal">' + fill(esc(t.legal), {
+      terms: '<a href="/terms.html" target="_blank">' + esc(t.terms) + '</a>',
+      privacy: '<a href="/privacy.html" target="_blank">' + esc(t.privacy) + '</a>'
+    }) + '</p>';
+    return h;
+  }
+  function field(name, label, control, error, full) {
+    return '<div class="field' + (full ? ' full' : '') + (error ? ' bad' : '') + '"><label for="' + (name === 'phone' ? 'fPhone' : name === 'first_name' ? 'fFirst' : 'fLast') + '">' +
+      esc(label) + '</label>' + control + (error ? '<span class="err-text">' + esc(error) + '</span>' : '') + '</div>';
+  }
+
+  // ── HADİSƏLƏR ───────────────────────────────────────────────────────────
+  function bind() {
+    var main = $('main');
+    main.onclick = function (ev) {
+      var el = ev.target.closest('button, a'); if (!el || el.disabled) return;
+      var ds = el.dataset;
+      if (ds.step) { goStep(+ds.step); return; }
+      if (ds.cat !== undefined && el.classList.contains('cat')) { S.cat = ds.cat === '' ? null : +ds.cat; rerenderStep(1); return; }
+      if (ds.svc) { toggleService(+ds.svc); return; }
+      if (ds.staff && el.classList.contains('person')) { chooseStaff(ds.staff === 'any' ? 'any' : +ds.staff); return; }
+      if (ds.page) { page(ds.page); return; }
+      if (ds.day) { S.day = ds.day; rerenderStep(3); return; }
+      if (ds.slot) { chooseSlot(+ds.slot, ds.time, +ds.staff); return; }
+      if (ds.retryAvail !== undefined) { loadAvailability(S.avail && S.avail.from); return; }
+      if (ds.editMe !== undefined) { S.editing = true; S.form.first_name = profile.first_name; S.form.last_name = profile.last_name; S.form.phone = profile.phone; rerenderStep(4); return; }
+      if (ds.addNote !== undefined) { S.showNote = true; rerenderStep(4); var n = $('fNote'); if (n) n.focus(); return; }
+      if (el.id === 'submit') { submit(); return; }
+    };
+    main.oninput = function (ev) {
+      var el = ev.target;
+      var names = { fFirst: 'first_name', fLast: 'last_name', fPhone: 'phone' };
+      // Düzəldilən sahənin xətası dərhal gedir — yenidən göndərməyi gözləmədən.
+      if (names[el.id] && S.errors[names[el.id]]) {
+        delete S.errors[names[el.id]];
+        var box = el.closest('.field');
+        if (box) { box.classList.remove('bad'); var msg = box.querySelector('.err-text'); if (msg) msg.remove(); }
+      }
+      if (el.id === 'fPhone') {
+        var local = localPhone(el.value); var pretty = prettyPhone(local);
+        if (el.value !== pretty) el.value = pretty;
+        S.form.phone = local;
+      }
+      if (el.id === 'fFirst') S.form.first_name = el.value;
+      if (el.id === 'fLast') S.form.last_name = el.value;
+      if (el.id === 'fNote') S.form.note = el.value;
+      if (el.id === 'fRegister') S.form.register = el.checked;
+    };
+    main.onchange = main.oninput;
+  }
+
+  function rerenderStep(n) {
+    var el = $('step' + n); if (!el) { render(); return; }
+    var summaries = { 1: servicesSummary, 2: staffSummary, 3: timeSummary, 4: function () { return ''; } };
+    var bodies = { 1: servicesBody, 2: staffBody, 3: timeBody, 4: confirmBody };
+    var tmp = document.createElement('div'); tmp.innerHTML = stepCard(n, summaries[n](), bodies[n]());
+    el.replaceWith(tmp.firstChild);
+    if (n === 3) scrollDayIntoView();
+    updateBar();
+  }
+
+  function goStep(n) {
+    if (n >= S.step) return;
+    S.step = n;
+    if (n <= 2) { S.slot = null; }
+    render();
+    scrollToStep(n);
+  }
+
+  function toggleService(id) {
+    var i = S.selected.indexOf(id);
+    if (i === -1) { if (S.selected.length >= 6) return; S.selected.push(id); } else S.selected.splice(i, 1);
+    S.slot = null; S.avail = null;
+    rerenderStep(1);
+  }
+
+  // Xidmətlərdən sonra: usta linkdən gəlibsə və ya yalnız biri edirsə — usta addımı ötürülür.
+  function advanceFromServices() {
+    var list = eligibleStaff();
+    if (!list.length) { toast(t.err.generic); return; }
+    var keep = typeof S.staff === 'number' && list.some(function (p) { return p.id === S.staff; });
+    if (keep || list.length === 1) {
+      S.staff = keep ? S.staff : list[0].id;
+      S.step = 3; loadAvailability(null);
+    } else {
+      if (S.staff !== 'any') S.staff = null;
+      S.step = 2;
+    }
+  }
+
+  function chooseStaff(id) {
+    S.staff = id; S.slot = null; S.step = 3;
+    loadAvailability(null);
+    render(); scrollToStep(3);
+  }
+
+  function chooseSlot(slotId, time, staffId) {
+    S.slot = { slot_id: slotId, time: time, staff_id: staffId, date: S.day };
+    S.step = 4; S.formError = null;
+    render(); scrollToStep(4);
+  }
+
+  function page(dir) {
+    var a = S.avail; if (!a || a.loading) return;
+    if (dir === 'next' && a.next) loadAvailability(a.next);
+    if (dir === 'prev') { var from = addDays(a.from, -14); if (from < S.data.today) from = S.data.today; loadAvailability(from); }
+  }
+
+  // Boş vaxtlar: 14 günlük səhifə. Səhifədə heç bir boş gün yoxdursa növbəti
+  // səhifəyə özü keçir (90 günə qədər) — adam boş təqvim vərəqləməsin.
+  function loadAvailability(from, hops, auto) {
+    hops = hops || 0;
+    if (auto === undefined) auto = !from;
+    var qs = S.selected.map(function (id) { return 'service_ids[]=' + id; }).join('&');
+    if (typeof S.staff === 'number') qs += '&staff_id=' + S.staff;
+    if (from) qs += '&from=' + from;
+    var key = qs;
+    S.availKey = key;
+    S.avail = { loading: true, from: from };
+    if (S.step === 3) rerenderStep(3);
+    api('GET', '/web/venue/' + S.venueId + '/availability?' + qs).then(function (res) {
+      if (S.availKey !== key) return;
+      if (!res.ok) {
+        S.avail = { error: errText(res), from: from };
+      } else {
+        var a = res.data;
+        var firstFree = null; a.days.forEach(function (d) { if (!firstFree && d.times.length) firstFree = d.date; });
+        if (!firstFree && a.next && hops < 6 && auto) { loadAvailability(a.next, hops + 1, true); return; }
+        S.avail = a;
+        if (!S.day || S.day < a.from || S.day > a.to || !a.days.some(function (d) { return d.date === S.day && d.times.length; })) S.day = firstFree || a.from;
+      }
+      if (S.step === 3) rerenderStep(3);
+    });
+  }
+
+  function scrollToStep(n) {
+    var el = $('step' + n); if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 72;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  function scrollDayIntoView() {
+    var on = document.querySelector('.day.on'); var box = $('days');
+    if (on && box) box.scrollLeft = on.offsetLeft - box.offsetLeft - 18;
+  }
+
+  // ── ALT ZOLAQ ───────────────────────────────────────────────────────────
+  function updateBar() {
+    var bar = $('bar');
+    if (S.step === 1 && S.selected.length) {
+      $('barTotal').textContent = money(total());
+      $('barMeta').textContent = t.selected(S.selected.length) + ' · ' + duration(minutes());
+      var btn = $('barBtn'); btn.textContent = t.continue;
+      btn.onclick = function () { advanceFromServices(); render(); scrollToStep(S.step); };
+      bar.classList.add('show'); bar.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.setProperty('--bar', '72px');
+    } else hideBar();
+  }
+  function hideBar() {
+    var bar = $('bar'); bar.classList.remove('show'); bar.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.setProperty('--bar', '0px');
+  }
+
+  // ── GÖNDƏRMƏ ────────────────────────────────────────────────────────────
+  function readForm() {
+    var useProfile = profile && !S.editing;
+    var src = useProfile ? profile : S.form;
+    var first = String(src.first_name || '').trim(), last = String(src.last_name || '').trim(), phone = localPhone(src.phone || '');
+    var errors = {};
+    if (!/\p{L}/u.test(first)) errors.first_name = t.errFirst;
+    if (!/\p{L}/u.test(last)) errors.last_name = t.errLast;
+    if (!validPhone(phone)) errors.phone = t.errPhone;
+    var reg = $('fRegister'); var note = $('fNote');
+    return { first: first, last: last, phone: phone, errors: errors, register: reg ? reg.checked : false,
+      note: note ? note.value.trim() : '', website: ($('fWebsite') || {}).value || '' };
+  }
+
+  function submit() {
+    if (S.sending || !S.slot) return;
+    var f = readForm();
+    if (Object.keys(f.errors).length) {
+      if (profile && !S.editing) { S.editing = true; S.form = { first_name: profile.first_name, last_name: profile.last_name, phone: profile.phone }; }
+      S.errors = f.errors; S.formError = null; rerenderStep(4); return;
+    }
+    S.errors = {}; S.formError = null; S.sending = true; S.form.register = f.register; S.form.note = f.note;
+    rerenderStep(4);
+    api('POST', '/web/booking', {
+      venue_id: S.venueId, staff_id: S.slot.staff_id, slot_id: S.slot.slot_id, service_ids: S.selected,
+      first_name: f.first, last_name: f.last, phone: '+994' + f.phone, register: f.register,
+      note: f.note || null, website: f.website
+    }).then(function (res) {
+      S.sending = false;
+      if (res.ok) { booked(res.data, f); return; }
+      if (res.code === 'SLOT_TAKEN') {
+        toast(t.err.SLOT_TAKEN); S.slot = null; S.step = 3; loadAvailability(S.avail && S.avail.from); render(); scrollToStep(3); return;
+      }
+      if (res.code === 'PHONE_INVALID' || res.code === 'NAME_INVALID') {
+        var fieldName = (res.details && res.details.field) || 'phone';
+        S.editing = true; S.form.first_name = f.first; S.form.last_name = f.last; S.form.phone = f.phone;
+        S.errors = {}; S.errors[fieldName] = fieldName === 'phone' ? t.errPhone : (fieldName === 'last_name' ? t.errLast : t.errFirst);
+        rerenderStep(4); return;
+      }
+      if (res.code === 'VENUE_NOT_AVAILABLE') { S.data.bookable = false; S.data.reason = 'locked'; render(); return; }
+      S.formError = res.status === 422 && !res.code ? t.err.generic : errText(res);
+      rerenderStep(4);
+    });
+  }
+
+  function booked(data, f) {
+    var b = data.booking;
+    var list = store.get(KEY.bookings, []).filter(function (x) { return x && x.id !== b.id; });
+    list.unshift({ id: b.id, token: data.token, venue_id: S.venueId, starts_at: b.starts_at, phone: f.phone });
+    store.set(KEY.bookings, list.slice(0, 30));
+    // Qutu = "məni bu cihazda yadda saxla". İşarəsizdirsə saxlanmış ad-nömrə silinir.
+    if (f.register) { profile = { first_name: f.first, last_name: f.last, phone: f.phone }; store.set(KEY.profile, profile); }
+    else { profile = null; store.del(KEY.profile); }
+    S.done = { booking: b, token: data.token, phone: f.phone };
+    S.editing = false; S.form = {}; S.showNote = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── HAZIR ───────────────────────────────────────────────────────────────
+  function renderDone() {
+    var b = S.done.booking, v = S.data.venue, pending = b.status === 'pending', cancelled = b.status === 'cancelled';
+    var h = venueBlock(v);
+    var mark = cancelled ? ' off' : pending ? ' wait' : '';
+    h += '<div class="card"><div class="done-hero"><div class="done-mark' + mark + '">' + (cancelled ? ICON.cross : pending ? ICON.hourglass : ICON.check) + '</div>' +
+      '<h1>' + esc(cancelled ? t.cancelled : pending ? t.donePending : t.doneTitle) + '</h1>' +
+      (!cancelled ? '<p>' + esc(pending ? t.donePendingLead : fill(t.doneLead, { date: dateLong(b.starts_at), time: hm(b.starts_at) })) + '</p>' : '') +
+      '</div><div class="pad">' + bookingSummary(b) +
+      '<div class="bk-top" style="margin-top:14px"><span class="muted small">#' + b.id + '</span>' + statusChip(b) + '</div>' +
+      offerBox(b) + '<div class="bk-actions">' + actionButtons(b) + '</div></div></div>';
+    h += '<div id="mine"></div>';
+    h += '<div class="app-cta"><h2>' + esc(t.ctaTitle) + '</h2><p>' + esc(S.done.phone ? fill(t.ctaText, { phone: '+994 ' + prettyPhone(S.done.phone) }) : t.ctaTextNoPhone) + '</p>' +
+      '<div class="row">' + storeButtons() + '</div></div>';
+    h += '<button class="btn btn-ghost btn-block" style="margin-top:14px" type="button" id="again">' + esc(t.newBooking) + '</button>';
+    $('main').innerHTML = h;
+    hideBar();
+    renderMine();
+    $('again').onclick = function () { S.done = null; prepare(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    $('main').onclick = mineClick;
+  }
+
+  function bookingSummary(b) {
+    var h = '<div class="summary"><div class="sum-row">' + ICON.cal + '<span>' + esc(dateLong(b.starts_at)) + '</span></div>' +
+      '<div class="sum-row">' + ICON.clock + '<span>' + esc(hm(b.starts_at) + ' – ' + hm(b.ends_at)) + '</span></div>' +
+      (b.staff ? '<div class="sum-row">' + ICON.user + '<span>' + esc(b.staff.name) + '</span></div>' : '') + '<div class="lines">';
+    b.services.forEach(function (s) {
+      h += '<div class="line"><span><b>' + esc(s.name) + '</b><small>' + esc(duration(s.duration)) + '</small></span><b>' + esc(money(s.price)) + '</b></div>';
+    });
+    return h + '</div><div class="total"><span>' + esc(t.total) + '</span><span>' + esc(money(b.total)) + '</span></div></div>';
+  }
+
+  // ── MƏNİM REZERVASİYALARIM (bu cihazda edilənlər) ───────────────────────
+  // Açarlar localStorage-dadır; statusu salon dəyişə bilər — hər açılışda yenilənir.
+  function refreshMine() {
+    var all = store.get(KEY.bookings, []);
+    var cutoff = addDays(S.data.today, -30);
+    all = all.filter(function (x) { return x && x.id && x.token && String(x.starts_at).slice(0, 10) >= cutoff; });
+    store.set(KEY.bookings, all);
+    var here = all.filter(function (x) { return x.venue_id === S.venueId; }).slice(0, 20);
+    if (!here.length) { S.mine = []; renderMine(); return; }
+    api('POST', '/web/booking/lookup', { bookings: here.map(function (x) { return { id: x.id, token: x.token }; }) }).then(function (res) {
+      if (!res.ok) return;
+      S.mine = res.data.bookings;
+      if (S.done) {
+        S.mine.forEach(function (b) { if (b.id === S.done.booking.id) S.done.booking = b; });
+      }
+      rerenderMine();
+    });
+  }
+
+  function renderMine() {
+    var box = $('mine'); if (!box) return;
+    var now = S.data.today;
+    var doneId = S.done ? S.done.booking.id : null;
+    var list = S.mine.filter(function (b) {
+      return (b.status === 'pending' || b.status === 'confirmed') && String(b.starts_at).slice(0, 10) >= now && b.id !== doneId;
+    });
+    if (!list.length) { box.innerHTML = ''; return; }
+    list.sort(function (a, b) { return a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : 0; });
+    var h = '<div class="card"><div class="pad" style="padding-bottom:6px"><div class="section-title">' + esc(t.myBookings) + '</div></div>';
+    list.forEach(function (b) { h += bookingRow(b); });
+    box.innerHTML = h + '</div>';
+    if (!S.done) box.onclick = mineClick;
+  }
+
+  function statusChip(b) {
+    var label = b.status === 'cancelled' && b.cancelled_by === 'business' ? t.cancelledBusiness : (t.status[b.status] || b.status);
+    return '<span class="status st-' + esc(b.status) + '">' + esc(label) + '</span>';
+  }
+
+  function bookingRow(b) {
+    var names = b.services.map(function (s) { return s.name; }).join(', ');
+    return '<div class="bk"><div class="bk-top"><div><div class="bk-when">' + esc(dateLong(b.starts_at) + ' · ' + hm(b.starts_at)) + '</div>' +
+      '<div class="bk-what">' + esc(names + (b.staff ? ' · ' + b.staff.name : '')) + '</div></div>' + statusChip(b) + '</div>' +
+      offerBox(b) + '<div class="bk-actions">' + actionButtons(b) + '</div></div>';
+  }
+
+  function offerBox(b) {
+    if (!b.offer) return '';
+    var when = dateLong(b.offer.starts_at) + ' · ' + hm(b.offer.starts_at);
+    if (!b.offer.open) return '<div class="offer">' + esc(t.offerClosed) + '</div>';
+    return '<div class="offer">' + fill(esc(t.offer), { when: '<b>' + esc(when) + '</b>' }) + '<div class="bk-actions">' +
+      '<button class="btn btn-primary btn-sm" type="button" data-offer="accept" data-id="' + b.id + '" data-req="' + b.offer.id + '">' + esc(t.accept) + '</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-offer="decline" data-id="' + b.id + '" data-req="' + b.offer.id + '">' + esc(t.decline) + '</button></div></div>';
+  }
+
+  function actionButtons(b) {
+    var live = b.status === 'pending' || b.status === 'confirmed';
+    var h = live ? '<button class="btn btn-ghost btn-sm" type="button" data-ics="' + b.id + '">' + ICON.cal + esc(t.addCal) + '</button>' : '';
+    if (b.can_cancel) {
+      h += pendingCancel === b.id
+        ? '<button class="btn btn-danger btn-sm" type="button" data-cancel-sure="' + b.id + '">' + esc(t.cancelSure) + '</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-cancel-keep>' + esc(t.keep) + '</button>'
+        : '<button class="btn btn-danger btn-sm" type="button" data-cancel="' + b.id + '">' + esc(t.cancel) + '</button>';
+    }
+    return h;
+  }
+
+  var pendingCancel = null, busy = false;
+  function findMine(id) {
+    if (S.done && S.done.booking.id === id) return { b: S.done.booking, token: S.done.token };
+    var stored = store.get(KEY.bookings, []), token = null;
+    stored.forEach(function (x) { if (x.id === id) token = x.token; });
+    var b = null; S.mine.forEach(function (x) { if (x.id === id) b = x; });
+    return b && token ? { b: b, token: token } : null;
+  }
+
+  function mineClick(ev) {
+    var el = ev.target.closest('button'); if (!el || el.disabled || busy) return;
+    var ds = el.dataset;
+    if (ds.ics) { var f = findMine(+ds.ics); if (f) downloadIcs(f.b); return; }
+    if (ds.cancel) { pendingCancel = +ds.cancel; rerenderMine(); return; }
+    if (ds.cancelKeep !== undefined) { pendingCancel = null; rerenderMine(); return; }
+    if (ds.cancelSure) { act(+ds.cancelSure, '/cancel', {}, t.cancelled); return; }
+    if (ds.offer) { act(+ds.id, '/offer/' + ds.offer, { request_id: +ds.req }, ds.offer === 'accept' ? t.accepted : t.declined); return; }
+    if (el.id === 'again') { S.done = null; prepare(); render(); }
+  }
+
+  function rerenderMine() { if (S.done) renderDone(); else renderMine(); }
+
+  function act(id, path, body, okText) {
+    var f = findMine(id); if (!f) return;
+    busy = true; body.token = f.token;
+    api('POST', '/web/booking/' + id + path, body).then(function (res) {
+      busy = false; pendingCancel = null;
+      if (res.ok) {
+        var nb = res.data.booking;
+        if (S.done && S.done.booking.id === id) S.done.booking = nb;
+        S.mine = S.mine.map(function (x) { return x.id === id ? nb : x; });
+        toast(okText);
+      } else {
+        toast(errText(res));
+      }
+      rerenderMine();
+      refreshMine();
+    });
+  }
+
+  // ── TƏQVİM (.ics) ───────────────────────────────────────────────────────
+  function downloadIcs(b) {
+    var v = S.data.venue, tz = S.data.timezone || 'Asia/Baku';
+    var stamp = function (s) { return String(s).replace(/[-:]/g, '').slice(0, 15); };
+    var icsEsc = function (s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
+    var title = v.name + ' — ' + b.services.map(function (s) { return s.name; }).join(', ');
+    var now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    var baku = tz === 'Asia/Baku';
+    var when = function (s) { return baku ? ';TZID=Asia/Baku:' + stamp(s) : ':' + stamp(s); };
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tofun//Web booking//AZ', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    if (baku) lines.push('BEGIN:VTIMEZONE', 'TZID:Asia/Baku', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0400', 'TZOFFSETTO:+0400', 'TZNAME:+04', 'END:STANDARD', 'END:VTIMEZONE');
+    lines.push('BEGIN:VEVENT', 'UID:tofun-booking-' + b.id + '@tofun.app', 'DTSTAMP:' + now, 'DTSTART' + when(b.starts_at), 'DTEND' + when(b.ends_at),
+      'SUMMARY:' + icsEsc(title), 'LOCATION:' + icsEsc(v.address || v.name), 'DESCRIPTION:' + icsEsc((b.staff ? b.staff.name + '\n' : '') + location.origin + location.pathname),
+      'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR');
+    var text = lines.join('\r\n');
+    var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'tofun-' + b.id + '.ics';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ── DİL ─────────────────────────────────────────────────────────────────
+  function applyChrome() {
+    document.documentElement.lang = lang;
+    $('fSupport').textContent = t.support; $('fPrivacy').textContent = t.privacy.charAt(0).toUpperCase() + t.privacy.slice(1);
+    $('fTerms').textContent = t.terms.charAt(0).toUpperCase() + t.terms.slice(1);
+    if (lang === 'ru') { $('fPrivacy').textContent = 'Политика конфиденциальности'; $('fTerms').textContent = 'Условия использования'; }
+    $('year').textContent = new Date().getFullYear();
+    Array.prototype.forEach.call(document.querySelectorAll('#langs button'), function (b) {
+      b.classList.toggle('on', b.dataset.lang === lang);
+      b.onclick = function () {
+        lang = b.dataset.lang; t = T[lang]; store.set(KEY.lang, lang); applyChrome();
+        if ($('openAppText')) $('openAppText').textContent = t.openApp;
+        if (S.data) render(); else start();
+      };
+    });
+  }
+
+  // ── BAŞLA ───────────────────────────────────────────────────────────────
+  applyChrome();
+  setupOpenApp();
+  loadStoreLinks();
+  start();
+})();
 </script>
 </body>
 </html>
